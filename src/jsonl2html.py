@@ -79,9 +79,80 @@ td.na { color: #9aa8b8; }
 col.c-heday { width: 4%; } col.c-heheb { width: 4.3%; } col.c-en { width: 6.8%; } col.c-day { width: 7%; }
 col.c-special { width: 16%; } col.c-chumash { width: 11.4%; } col.c-teh { width: 9.4%; }
 col.c-tanya { width: 10.7%; } col.c-ksa { width: 11.4%; } col.c-chk { width: 3.8%; }
-footer { margin-top: 2.2mm; font-size: 6.3pt; color: #7b8794; text-align: center; line-height: 1.45; }
-footer strong { color: #46607f; }
+footer { margin-top: 2mm; font-size: 6.4pt; color: #7b8794; display: flex; justify-content: space-between; }
+footer .sep { margin: 0 1.6mm; color: #c3ccd7; }
+thead th .he { display: none; }
 """
+
+# Alternative looks, layered over CSS. Pick with --style; "navy" is the default.
+STYLES: dict[str, str] = {
+    "navy": "",
+    # Ink-saver: no fills at all, black hairlines; reads the same printed in black and white.
+    "ink": """
+body { color: #111; }
+header { border-bottom: 1.5pt solid #111; }
+header h1, header .bh { color: #111; } header h1 .month { color: #444; } header .range { color: #444; }
+thead th { background: none; color: #111; border-top: 1.4pt solid #111; border-bottom: 1.4pt solid #111; }
+thead th .sub { color: #555; }
+thead th.rambam { border-left: .6pt solid #999; border-right: .6pt solid #999; }
+tbody td { border-bottom: .4pt solid #c8c8c8; }
+tbody tr.special td, tbody tr.shabbat td, td.rambam { background: none; }
+tbody tr.shabbat td.day, tbody tr.shabbat td.special, tbody tr.special td.special { color: #111; }
+tbody tr.special td.special { font-style: italic; }
+tbody tr.week-end td { border-bottom: 1.3pt solid #111; }
+td.first, td.chk, td.rambam { border-color: #b5b5b5; }
+td.chk span { border-color: #222; border-radius: 0; }
+td.heheb, td.en, td.day, td.chumash .aliyah, td.ksa .seasonal, td.tanya .book { color: #444; }
+footer .sep { color: #999; }
+""",
+    # Siddur: serif type, burgundy, bilingual Hebrew/English headers, Hebrew-letter dates emphasized.
+    "siddur": """
+body { font-family: 'Iowan Old Style', 'Charter', Georgia, serif; color: #2b1d14; font-size: 8.8pt; }
+header { border-bottom: 3pt double #7a2e2e; }
+header h1 { color: #7a2e2e; font-weight: 600; } header h1 .month { color: #9a5b4a; font-style: italic; }
+header .range { color: #8a6a55; } header .bh { color: #7a2e2e; }
+thead th { background: #f3e9dc; color: #7a2e2e; text-transform: none; font-size: 8.2pt; letter-spacing: 0;
+           border-bottom: 1pt solid #7a2e2e; }
+thead th .he { display: block; font-family: 'Arial Hebrew', serif; font-size: 8.6pt; font-weight: 400;
+               line-height: 1.1; }
+thead th.rambam .he { font-size: 5.8pt; }
+thead th .sub { color: #9a7b66; font-style: italic; }
+thead th.rambam { border-color: #d9c6b0; }
+tbody td { border-bottom: .4pt solid #e6d9c8; }
+tbody tr.special td { background: #fbf6ef; }
+tbody tr.shabbat td { background: #f5ead9; }
+tbody tr.shabbat td.day, tbody tr.shabbat td.special, tbody tr.special td.special { color: #7a2e2e; }
+tbody tr.week-end td { border-bottom: 1.2pt solid #b79a80; }
+td.heday { font-size: 9pt; color: #8a6a55; font-weight: 400; }
+td.heheb { font-size: 11pt; color: #7a2e2e; }
+td.first, td.chk { border-color: #e3d5c4; }
+td.rambam { background: rgba(122, 46, 46, .04); border-left-color: #cdb79f; }
+td.chk span { border-color: #7a5a48; border-radius: 0; }
+td.chumash .aliyah, td.ksa .seasonal { color: #7a2e2e; }
+td.ksa { font-size: 8.4pt; }
+footer { color: #9a7b66; } footer .sep { color: #d9c6b0; }
+""",
+    # Garden: modern teal, round checkboxes, alternating week bands instead of rules.
+    "garden": """
+body { color: #17302b; }
+header { border-bottom: none; background: #0f766e; padding: 2.6mm 4mm; border-radius: 2mm; align-items: center; }
+header h1 { color: #fff; } header h1 .month { color: #b7e4dc; } header .range { color: #d5f0eb; }
+header .bh { color: #fff; align-self: center; }
+thead th { background: none; color: #0f766e; border-bottom: 1.4pt solid #0f766e; }
+thead th .sub { color: #5c8f88; }
+thead th.rambam { border: none; }
+tbody td { border-bottom: .4pt solid #dbe9e5; }
+tbody tr.special td { background: transparent; }
+tbody tr.wk-odd td { background: #f1f8f6; }
+tbody tr.shabbat td { background: #d9eee9; }
+tbody tr.week-end td { border-bottom: .4pt solid #dbe9e5; }
+tbody tr.shabbat td.day, tbody tr.shabbat td.special, tbody tr.special td.special { color: #0f766e; }
+td.first, td.chk { border-color: transparent; }
+td.rambam { background: rgba(15, 118, 110, .07); border-left: none; }
+td.chk span { border-radius: 50%; border: 1.1pt solid #0f766e; width: 4mm; height: 4mm; }
+td.chumash .aliyah, td.ksa .seasonal, td.tanya .book { color: #0f766e; }
+""",
+}
 
 
 def parse_args() -> argparse.Namespace:
@@ -89,6 +160,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("input_file", type=Path, help="JSONL from make_month.py")
     p.add_argument("-o", "--output", type=Path, default=None, help="Output HTML (default: stdout)")
     p.add_argument("--title", default=None, help="Month title, e.g. 'Tevet 5787' (default: from data)")
+    p.add_argument("--style", default="navy", choices=sorted(STYLES), help="Visual style (default: navy)")
     return p.parse_args()
 
 
@@ -134,17 +206,19 @@ def _chk(extra: str = "") -> str:
     return f'<td class="chk{" " + extra if extra else ""}"><span></span></td>'
 
 
-def generate_html(rows: list[dict], title: str) -> str:
+def generate_html(rows: list[dict], title: str, style: str = "navy") -> str:
     """Build the full HTML document. `title` is the month, e.g. 'Tevet 5787'."""
     if not rows:
         raise ValueError("No rows to render")
+    if style not in STYLES:
+        raise ValueError(f"Unknown style {style!r}; expected one of {sorted(STYLES)}")
     row_h = TABLE_BODY_MM / len(rows)
     seasonal = ksa_seasonal_flags([r["ksa"] for r in rows])
     first_book = TANYA_BOOK_SHORT[rows[0]["tanya"]["book"]]
     out = [
         "<!DOCTYPE html>", '<html lang="en">', "<head>", '<meta charset="UTF-8">',
         f"<title>Chitas Checklist {escape(title)}</title>",
-        f"<style>:root {{ --row-h: {row_h:.2f}mm; }}{CSS}</style>", "</head>", "<body>",
+        f"<style>:root {{ --row-h: {row_h:.2f}mm; }}{CSS}{STYLES[style]}</style>", "</head>", "<body>",
         "<header><div>",
         f'<h1>Chitas Checklist <span class="month">· {escape(title)}</span></h1>',
         f'<div class="range">{escape(_range_text(rows))}</div>',
@@ -159,20 +233,24 @@ def generate_html(rows: list[dict], title: str) -> str:
         ),
         "</colgroup>",
         "<thead><tr>",
-        '<th colspan="2">Hebrew</th><th>Date</th><th>Day</th><th>Special</th>',
-        '<th colspan="2">Chumash<span class="sub">parsha · aliyah, with Rashi</span></th>',
-        '<th colspan="2" class="grp">Tehillim</th>',
-        f'<th colspan="2" class="grp">Tanya<span class="sub">{escape(first_book)}</span></th>',
-        '<th class="rambam">Ram<br>bam</th>',
-        '<th colspan="2" class="grp">Kitzur S.A.<span class="sub">Yomi · siman:se\'if</span></th>',
+        '<th colspan="2"><span class="he">תאריך</span>Hebrew</th><th>Date</th><th>Day</th><th>Special</th>',
+        '<th colspan="2"><span class="he">חומש</span>Chumash<span class="sub">parsha · aliyah, with Rashi</span></th>',
+        '<th colspan="2" class="grp"><span class="he">תהלים</span>Tehillim</th>',
+        f'<th colspan="2" class="grp"><span class="he">תניא</span>Tanya<span class="sub">{escape(first_book)}</span></th>',
+        '<th class="rambam"><span class="he">רמב״ם</span>Ram<br>bam</th>',
+        '<th colspan="2" class="grp ksa-h"><span class="he">קיצור שולחן ערוך</span>Kitzur Shulchan Aruch'
+        '<span class="sub">Yomi · siman:se\'if</span></th>',
         "</tr></thead>", "<tbody>",
     ]
 
     prev_parsha, prev_book = None, rows[0]["tanya"]["book"]  # first book is named in the header
+    week = 0
     for r, ksa_seasonal in zip(rows, seasonal, strict=True):
         is_shabbat = r["day_of_week"] == "Shabbat"
         classes = [c for c, on in (("shabbat", is_shabbat), ("week-end", is_shabbat),
                                    ("special", bool(r["special_events"]))) if on]
+        classes.append("wk-odd" if week % 2 else "wk-even")
+        week += is_shabbat
         cls = f' class="{" ".join(classes)}"' if classes else ""
 
         parsha = f'<span class="parsha">{escape(r["parsha"])}</span>' if r["parsha"] != prev_parsha else ""
@@ -206,16 +284,11 @@ def generate_html(rows: list[dict], title: str) -> str:
             "</tr>",
         ]
 
-    note = ("† Seasonal Kitzur reading: laws of an upcoming fast or festival, per the KSA Yomi calendar.<br>"
-            if any(seasonal) else "")
+    note = "† Holiday reading in the Kitzur cycle" if any(seasonal) else ""
     out += [
         "</tbody></table>",
-        "<footer>",
-        f"{note}Chitas and Rambam (1 chapter) follow the Chabad daily schedule. "
-        "Data: Hebcal.com (CC BY 4.0) and pyluach; Kitzur Shulchan Aruch Yomi per kitzuryomi.org.<br>",
-        "<strong>CC BY-SA 4.0</strong> · Created with the help of Claude Code · "
-        "Amichai Andy Rosenbaum &lt;andros613@proton.me&gt;",
-        "</footer>",
+        f'<footer><span>{note}</span><span>Sources: Hebcal.com (CC BY 4.0) · kitzuryomi.org'
+        '<span class="sep">|</span>CC BY-SA 4.0 · Amichai Andy Rosenbaum</span></footer>',
         "</body></html>",
     ]
     return "\n".join(out)
@@ -228,7 +301,7 @@ def main() -> None:
         raise ValueError(f"Input file not found: {args.input_file}")
     rows = [json.loads(line) for line in args.input_file.read_text(encoding="utf-8").splitlines() if line.strip()]
     title = args.title or f'{rows[0]["he_month"]} {rows[0]["he_year"]}'
-    html = generate_html(rows, title)
+    html = generate_html(rows, title, args.style)
     if args.output:
         args.output.write_text(html, encoding="utf-8")
         logger.info(f"Output written to {args.output}")

@@ -47,6 +47,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("year", type=int, help="Hebrew year, e.g. 5787")
     p.add_argument("months", nargs="+", help="Month slugs, e.g. tevet shevat adar_i")
     p.add_argument("--refresh", action="store_true", help="Re-download the Hebcal snapshot")
+    p.add_argument("--style", default="navy", help="Visual style from jsonl2html.STYLES (default: navy)")
     p.add_argument("--publish", action="store_true", help=f"Copy the PDF to {WEB_PDFS.relative_to(ROOT)}")
     return p.parse_args()
 
@@ -80,7 +81,7 @@ def fetch_hebcal(start: date, end: date, refresh: bool) -> list[dict]:
     return json.loads(cache.read_text(encoding="utf-8"))["items"]
 
 
-def make_month(year: int, slug: str, refresh: bool, publish: bool) -> Path:
+def make_month(year: int, slug: str, refresh: bool, publish: bool, style: str = "navy") -> Path:
     spec = resolve_month(year, slug)
     start, end = snapshot_range(spec)
     rows = build_month_rows(spec, fetch_hebcal(start, end, refresh))
@@ -88,7 +89,7 @@ def make_month(year: int, slug: str, refresh: bool, publish: bool) -> Path:
     jsonl = DATA / f"{spec.stem}.jsonl"
     jsonl.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
     html = DATA / f"{spec.stem}.html"
-    html.write_text(generate_html(rows, spec.title), encoding="utf-8")
+    html.write_text(generate_html(rows, spec.title, style), encoding="utf-8")
     pdf = DATA / f"{spec.stem}.pdf"
     convert_html2pdf(html, pdf)
     logger.info(f"{spec.title}: {jsonl.name}, {html.name}, {pdf.name}")
@@ -104,7 +105,7 @@ def main() -> None:
     t0 = time.time()
     args = parse_args()
     for slug in args.months:
-        make_month(args.year, slug, args.refresh, args.publish)
+        make_month(args.year, slug, args.refresh, args.publish, args.style)
     elapsed = time.time() - t0
     logger.info(f"Completed {len(args.months)} month(s) in {int(elapsed // 60)}m {elapsed % 60:.1f}s")
 

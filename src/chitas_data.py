@@ -221,23 +221,23 @@ def chanukah_label(title: str) -> str:
 
 # Chabad dates not in Hebcal, keyed by (pyluach month number, day). Adar-only dates omitted on purpose.
 CHABAD_DATES: dict[tuple[int, int], str] = {
-    (7, 6): "Yahrzeit of Rebbetzin Chana",
-    (7, 13): "Yahrzeit of the Rebbe Maharash",
-    (8, 20): "Birthday of the Rebbe Rashab",
-    (9, 10): "Liberation of the Mitteler Rebbe",
+    (7, 6): "Rebbetzin Chana yahrzeit",
+    (7, 13): "Rebbe Maharash yahrzeit",
+    (8, 20): "Chof Cheshvan",
+    (9, 10): "Yud Kislev",
     (9, 19): "Yud-Tes Kislev",
-    (10, 5): "Hei Tevet (Didan Notzach)",
-    (10, 24): "Yahrzeit of the Alter Rebbe",
+    (10, 5): "Hei Tevet",
+    (10, 24): "Alter Rebbe yahrzeit",
     (11, 10): "Yud Shevat",
     (11, 22): "Kaf-Beis Shevat",
-    (1, 2): "Yahrzeit of the Rebbe Rashab",
+    (1, 2): "Rebbe Rashab yahrzeit",
     (1, 11): "Yud-Alef Nissan",
-    (1, 13): "Yahrzeit of the Tzemach Tzedek",
-    (2, 2): "Birthday of the Rebbe Maharash",
+    (1, 13): "Tzemach Tzedek yahrzeit",
+    (2, 2): "Rebbe Maharash birthday",
     (4, 3): "Gimmel Tammuz",
     (4, 12): "Yud-Beis Tammuz",
     (4, 13): "Yud-Gimmel Tammuz",
-    (5, 20): "Yahrzeit of R. Levi Yitzchak",
+    (5, 20): "Chof Av",
     (6, 18): "Chai Elul",
 }
 _SKIP_HOLIDAYS = {"Chag HaBanot", "Rosh Hashana LaBehemot", "Leil Selichot"}

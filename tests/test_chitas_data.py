@@ -163,7 +163,7 @@ def test_build_tevet_5787() -> None:
     assert last["tehillim"] == "140-150"  # 29-day month
     by_day = {r["he_day"]: r for r in rows}
     assert by_day[10]["special_events"] == ["Asara B'Tevet (fast)"]
-    assert "Yahrzeit of the Alter Rebbe" in by_day[24]["special_events"]
+    assert "Alter Rebbe yahrzeit" in by_day[24]["special_events"]
     assert by_day[18]["ksa"] == "43:4–44:4"
     assert all(r["tanya"]["text"] for r in rows)
 

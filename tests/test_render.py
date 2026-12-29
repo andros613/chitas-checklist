@@ -56,9 +56,9 @@ def test_ksa_seasonal_flags() -> None:
 
 
 def test_seasonal_footnote_only_when_needed(adar_rows: list[dict]) -> None:
-    assert "† Holiday" in generate_html(adar_rows, "Adar I 5787")
+    assert "* Holiday" in generate_html(adar_rows, "Adar I 5787")
     plain = [{**r, "ksa": "1:1–2"} for r in adar_rows]
-    assert "† Holiday" not in generate_html(plain, "Adar I 5787")
+    assert "* Holiday" not in generate_html(plain, "Adar I 5787")
 
 
 def test_every_style_renders_and_unknown_style_raises(adar_rows: list[dict]) -> None:

@@ -21,7 +21,7 @@ import requests
 
 from chitas_data import MonthSpec, build_month_rows, resolve_month
 from html2pdf import convert_html2pdf
-from jsonl2html import generate_html
+from jsonl2html import DEFAULT_STYLE, generate_html
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
@@ -47,7 +47,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("year", type=int, help="Hebrew year, e.g. 5787")
     p.add_argument("months", nargs="+", help="Month slugs, e.g. tevet shevat adar_i")
     p.add_argument("--refresh", action="store_true", help="Re-download the Hebcal snapshot")
-    p.add_argument("--style", default="navy", help="Visual style from jsonl2html.STYLES (default: navy)")
+    p.add_argument("--style", default=DEFAULT_STYLE, help=f"Visual style from jsonl2html.STYLES (default: {DEFAULT_STYLE})")
     p.add_argument("--publish", action="store_true", help=f"Copy the PDF to {WEB_PDFS.relative_to(ROOT)}")
     return p.parse_args()
 
@@ -81,7 +81,7 @@ def fetch_hebcal(start: date, end: date, refresh: bool) -> list[dict]:
     return json.loads(cache.read_text(encoding="utf-8"))["items"]
 
 
-def make_month(year: int, slug: str, refresh: bool, publish: bool, style: str = "navy") -> Path:
+def make_month(year: int, slug: str, refresh: bool, publish: bool, style: str = DEFAULT_STYLE) -> Path:
     spec = resolve_month(year, slug)
     start, end = snapshot_range(spec)
     rows = build_month_rows(spec, fetch_hebcal(start, end, refresh))

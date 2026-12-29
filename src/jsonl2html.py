@@ -24,7 +24,7 @@ TANYA_POS = {"beginning": "beg.", "middle": "mid.", "end": "end", "whole": ""}
 # Usable table-body height on A4 (297mm) after page margins, header, column header and footer.
 TABLE_BODY_MM = 234.0
 # A KSA reading whose first siman jumps more than this from the regular sequence is a seasonal insert
-# (laws of an upcoming fast or festival); it is marked with a dagger.
+# (laws of an upcoming fast or festival); it is marked with an asterisk.
 KSA_MAX_REGULAR_STEP = 4
 
 CSS = """
@@ -84,9 +84,20 @@ footer .sep { margin: 0 1.6mm; color: #c3ccd7; }
 thead th .he { display: none; }
 """
 
-# Alternative looks, layered over CSS. Pick with --style; "navy" is the default.
+# Alternative looks, layered over CSS. Pick with --style; DEFAULT_STYLE is used otherwise.
 STYLES: dict[str, str] = {
     "navy": "",
+    # Default: navy colors with the siddur serif type and bilingual Hebrew/English headers.
+    "navy_siddur": """
+body { font-family: 'Iowan Old Style', 'Charter', Georgia, serif; font-size: 8.8pt; }
+header h1 .month { font-style: italic; }
+thead th { text-transform: none; font-size: 8.2pt; letter-spacing: 0; }
+thead th .he { display: block; font-family: 'Arial Hebrew', serif; font-size: 8.6pt; font-weight: 400;
+               color: #dbe5f1; line-height: 1.1; }
+thead th.rambam .he { font-size: 5.8pt; }
+thead th .sub { font-style: italic; }
+td.ksa { font-size: 8.4pt; }
+""",
     # Ink-saver: no fills at all, black hairlines; reads the same printed in black and white.
     "ink": """
 body { color: #111; }
@@ -154,13 +165,15 @@ td.chumash .aliyah, td.ksa .seasonal, td.tanya .book { color: #0f766e; }
 """,
 }
 
+DEFAULT_STYLE = "navy_siddur"
+
 
 def parse_args() -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Render Chitas checklist JSONL as A4 HTML")
     p.add_argument("input_file", type=Path, help="JSONL from make_month.py")
     p.add_argument("-o", "--output", type=Path, default=None, help="Output HTML (default: stdout)")
     p.add_argument("--title", default=None, help="Month title, e.g. 'Tevet 5787' (default: from data)")
-    p.add_argument("--style", default="navy", choices=sorted(STYLES), help="Visual style (default: navy)")
+    p.add_argument("--style", default=DEFAULT_STYLE, choices=sorted(STYLES), help="Visual style")
     return p.parse_args()
 
 
@@ -206,7 +219,7 @@ def _chk(extra: str = "") -> str:
     return f'<td class="chk{" " + extra if extra else ""}"><span></span></td>'
 
 
-def generate_html(rows: list[dict], title: str, style: str = "navy") -> str:
+def generate_html(rows: list[dict], title: str, style: str = DEFAULT_STYLE) -> str:
     """Build the full HTML document. `title` is the month, e.g. 'Tevet 5787'."""
     if not rows:
         raise ValueError("No rows to render")
@@ -265,7 +278,7 @@ def generate_html(rows: list[dict], title: str, style: str = "navy") -> str:
         prev_book = t["book"]
 
         if r["ksa"]:
-            mark = '<span class="seasonal">†&#8202;</span>' if ksa_seasonal else ""
+            mark = '<span class="seasonal">*&#8202;</span>' if ksa_seasonal else ""
             ksa = f'<td class="item first ksa">{mark}{escape(r["ksa"])}</td>' + _chk()
         else:
             ksa = '<td class="item first ksa na">—</td><td class="chk"></td>'
@@ -284,7 +297,7 @@ def generate_html(rows: list[dict], title: str, style: str = "navy") -> str:
             "</tr>",
         ]
 
-    note = "† Holiday reading in the Kitzur cycle" if any(seasonal) else ""
+    note = "* Holiday reading in the Kitzur cycle" if any(seasonal) else ""
     out += [
         "</tbody></table>",
         f'<footer><span>{note}</span><span>Sources: Hebcal.com (CC BY 4.0) · kitzuryomi.org'

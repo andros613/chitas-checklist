@@ -13,3 +13,7 @@ src/__pycache__/
 web/node_modules
 web/dist
 web/.astro
+__pycache__/
+.sanhedrin/
+.pytest_cache/
+.ruff_cache/

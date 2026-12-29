@@ -77,8 +77,8 @@ td.ksa { font-variant-numeric: tabular-nums; font-size: 8.2pt; }
 td.ksa .seasonal { color: #1b5e9a; }
 td.na { color: #9aa8b8; }
 col.c-heday { width: 4%; } col.c-heheb { width: 4.3%; } col.c-en { width: 6.8%; } col.c-day { width: 7%; }
-col.c-special { width: 15%; } col.c-chumash { width: 11.4%; } col.c-teh { width: 9.8%; }
-col.c-tanya { width: 10.7%; } col.c-ksa { width: 12%; } col.c-chk { width: 3.8%; }
+col.c-special { width: 16%; } col.c-chumash { width: 11.4%; } col.c-teh { width: 9.4%; }
+col.c-tanya { width: 10.7%; } col.c-ksa { width: 11.4%; } col.c-chk { width: 3.8%; }
 footer { margin-top: 2.2mm; font-size: 6.3pt; color: #7b8794; text-align: center; line-height: 1.45; }
 footer strong { color: #46607f; }
 """
@@ -107,7 +107,8 @@ def _special_text(events: list[str], is_shabbat: bool) -> str:
     """On Shabbat rows the Day column already says Shabbat: 'Shabbat Mevarchim' -> 'Mevarchim'."""
     if is_shabbat:
         events = [e.removeprefix("Shabbat ") for e in events]
-    return " · ".join(events)
+    # Keep "Adar I" / "Adar II" together when the cell wraps.
+    return " · ".join(re.sub(r"Adar (I+)\b", "Adar\u00a0\\1", e) for e in events)
 
 
 def ksa_seasonal_flags(readings: list[str | None]) -> list[bool]:

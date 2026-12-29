@@ -22,6 +22,7 @@ import requests
 from chitas_data import MonthSpec, build_month_rows, resolve_month
 from html2pdf import convert_html2pdf
 from jsonl2html import DEFAULT_STYLE, generate_html
+from make_previews import render_preview
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
@@ -97,6 +98,7 @@ def make_month(year: int, slug: str, refresh: bool, publish: bool, style: str = 
     if publish:
         WEB_PDFS.mkdir(parents=True, exist_ok=True)
         shutil.copy2(pdf, WEB_PDFS / pdf.name)
+        render_preview(WEB_PDFS / pdf.name, force=True)
         logger.info(f"Published {pdf.name} to {WEB_PDFS.relative_to(ROOT)}")
     return pdf
 

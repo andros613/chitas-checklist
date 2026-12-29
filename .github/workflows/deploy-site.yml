@@ -7,6 +7,9 @@ on:
       - 'web/**'
       - '.github/workflows/deploy-site.yml'
   workflow_dispatch:
+  schedule:
+    # Daily rebuild so the "This month" section follows the Hebrew calendar (computed at build time).
+    - cron: '17 4 * * *'
 
 permissions:
   contents: read

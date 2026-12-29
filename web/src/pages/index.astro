@@ -5,21 +5,17 @@ import Layout from '../layouts/Layout.astro';
 import HeroImage from '@andros613/theme/components/HeroImage.astro';
 
 const pdfsDir = path.resolve('./public/pdfs');
-const files = fs.readdirSync(pdfsDir)
-  .filter(f => f.endsWith('.pdf'))
-  .sort()
-  .reverse(); // newest month first
+const previewsDir = path.resolve('./public/previews');
+const files = fs.readdirSync(pdfsDir).filter(f => f.endsWith('.pdf')).sort();
 
-// Determine current Hebrew month using the Intl API.
-// Note: 'month: numeric' returns a name string (e.g. "Nisan"), not a number.
-const hebrewParts = new Intl.DateTimeFormat('en-u-ca-hebrew', {
-  year: 'numeric',
-  month: 'long',
-}).formatToParts(new Date());
+// Current Hebrew month via Intl (evaluated at build time; the deploy workflow rebuilds daily).
+// Note: 'month: long' returns a name string (e.g. "Nisan").
+const hebrewParts = new Intl.DateTimeFormat('en-u-ca-hebrew', { year: 'numeric', month: 'long' })
+  .formatToParts(new Date());
 const currentHeYear = parseInt((hebrewParts.find(p => p.type === 'year')?.value ?? '0').replace(/\D/g, ''), 10);
 const currentHeMonthName = hebrewParts.find(p => p.type === 'month')?.value ?? '';
 
-// Map Intl Hebrew month names → filename slugs
+// Intl Hebrew month names -> filename slugs
 const INTL_TO_SLUG: Record<string, string> = {
   'Tishri': 'tishrei', 'Heshvan': 'cheshvan', 'Kislev': 'kislev',
   'Tevet': 'tevet', 'Shevat': 'shevat', 'Adar': 'adar',
@@ -29,74 +25,76 @@ const INTL_TO_SLUG: Record<string, string> = {
 };
 const currentSlug = INTL_TO_SLUG[currentHeMonthName] ?? '';
 
-function fileYear(filename: string): number {
-  return parseInt(filename.split('_')[0], 10);
+const HEBREW_MONTH: Record<string, string> = {
+  tishrei: 'תשרי', cheshvan: 'חשון', kislev: 'כסלו', tevet: 'טבת', shevat: 'שבט', adar: 'אדר',
+  adar_i: 'אדר א׳', adar_ii: 'אדר ב׳', nissan: 'ניסן', iyar: 'אייר', sivan: 'סיון', tammuz: 'תמוז',
+  av: 'אב', elul: 'אלול',
+};
+
+// Hebrew month -> Gregorian months, as offsets from the Hebrew year (e.g. Nissan 5786 = 2026 = 5786 - 3760).
+const GREG_MAP: Record<string, { months: string[]; offsets: number[] }> = {
+  tishrei:  { months: ['Sep', 'Oct'], offsets: [-3761, -3761] },
+  cheshvan: { months: ['Oct', 'Nov'], offsets: [-3761, -3761] },
+  kislev:   { months: ['Nov', 'Dec'], offsets: [-3761, -3761] },
+  tevet:    { months: ['Dec', 'Jan'], offsets: [-3761, -3760] },
+  shevat:   { months: ['Jan', 'Feb'], offsets: [-3760, -3760] },
+  adar:     { months: ['Feb', 'Mar'], offsets: [-3760, -3760] },
+  adar_i:   { months: ['Feb', 'Mar'], offsets: [-3760, -3760] },
+  adar_ii:  { months: ['Mar', 'Apr'], offsets: [-3760, -3760] },
+  nissan:   { months: ['Mar', 'Apr'], offsets: [-3760, -3760] },
+  iyar:     { months: ['Apr', 'May'], offsets: [-3760, -3760] },
+  sivan:    { months: ['May', 'Jun'], offsets: [-3760, -3760] },
+  tammuz:   { months: ['Jun', 'Jul'], offsets: [-3760, -3760] },
+  av:       { months: ['Jul', 'Aug'], offsets: [-3760, -3760] },
+  elul:     { months: ['Aug', 'Sep'], offsets: [-3760, -3760] },
+};
+
+/** 5787 -> תשפ״ז (thousands omitted, as is customary). */
+function hebrewYear(year: number): string {
+  const ones = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'];
+  const tens = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'];
+  const hundreds = ['', 'ק', 'ר', 'ש', 'ת', 'תק', 'תר', 'תש', 'תת', 'תתק'];
+  const n = year % 1000;
+  let s = hundreds[Math.floor(n / 100)] + tens[Math.floor((n % 100) / 10)] + ones[n % 10];
+  s = s.replace(/יה$/, 'טו').replace(/יו$/, 'טז');
+  return s.length > 1 ? `${s.slice(0, -1)}״${s.slice(-1)}` : `${s}׳`;
 }
-function fileSlug(filename: string): string {
-  return filename.replace(/\.pdf$/, '').split('_').slice(2).join('_').toLowerCase();
-}
-function fileOrder(filename: string): number {
-  const parts = filename.replace(/\.pdf$/, '').split('_');
-  return parseInt(parts[0], 10) * 100 + parseInt(parts[1], 10);
-}
 
-// Match current month by year+slug; use its actual order for the past/upcoming split.
-// This correctly handles leap years where month numbers shift.
-const currentFile = files.find(f => fileYear(f) === currentHeYear && fileSlug(f) === currentSlug);
-const currentOrderActual = currentFile ? fileOrder(currentFile) : NaN;
-
-const currentFiles  = currentFile ? [currentFile] : [];
-// upcoming: ascending order (next month first); past: descending (most recent first, already reversed)
-const upcomingFiles = files.filter(f => isNaN(currentOrderActual) ? true : fileOrder(f) > currentOrderActual).reverse();
-const pastFiles     = files.filter(f => isNaN(currentOrderActual) ? false : fileOrder(f) < currentOrderActual);
-
-function displayName(filename: string): string {
-  // e.g. "5786_07_nissan.pdf" → "Nissan 5786 (Mar-Apr 2026)"
-  const stem = filename.replace(/\.pdf$/, '');
-  const parts = stem.split('_');
-  if (parts.length < 3) return stem;
-
-  const heYear = parseInt(parts[0], 10);
-  const monthSlug = parts.slice(2).join('_').toLowerCase();
-  const monthDisplay = monthSlug.split('_').map((w: string) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
-
-  // Hebrew month → Gregorian months + year offsets relative to Hebrew year
-  // Offset = Gregorian year - Hebrew year (e.g. Nissan 5786 = 2026, offset = 2026-5786 = -3760)
-  const GREG_MAP: Record<string, { months: string[]; offsets: number[] }> = {
-    tishrei:  { months: ['Sep', 'Oct'], offsets: [-3761, -3761] },
-    cheshvan: { months: ['Oct', 'Nov'], offsets: [-3761, -3761] },
-    kislev:   { months: ['Nov', 'Dec'], offsets: [-3761, -3761] },
-    tevet:    { months: ['Dec', 'Jan'], offsets: [-3761, -3760] }, // spans Gregorian year
-    shevat:   { months: ['Jan', 'Feb'], offsets: [-3760, -3760] },
-    adar:     { months: ['Feb', 'Mar'], offsets: [-3760, -3760] },
-    adar_i:   { months: ['Feb', 'Mar'], offsets: [-3760, -3760] },
-    adar_ii:  { months: ['Mar'],        offsets: [-3760] },
-    nissan:   { months: ['Mar', 'Apr'], offsets: [-3760, -3760] },
-    iyar:     { months: ['Apr', 'May'], offsets: [-3760, -3760] },
-    sivan:    { months: ['May', 'Jun'], offsets: [-3760, -3760] },
-    tammuz:   { months: ['Jun', 'Jul'], offsets: [-3760, -3760] },
-    av:       { months: ['Jul', 'Aug'], offsets: [-3760, -3760] },
-    elul:     { months: ['Aug', 'Sep'], offsets: [-3760, -3760] },
-  };
-
-  const info = GREG_MAP[monthSlug];
-  let gregSuffix = '';
-  if (info) {
-    const y1 = heYear + info.offsets[0];
-    if (info.months.length === 1) {
-      gregSuffix = ` (${info.months[0]} ${y1})`;
-    } else {
-      const y2 = heYear + info.offsets[1];
-      gregSuffix = y1 === y2
-        ? ` (${info.months[0]}-${info.months[1]} ${y1})`
-        : ` (${info.months[0]} ${y1} - ${info.months[1]} ${y2})`;
-    }
-  }
-
-  return `${monthDisplay} ${heYear}${gregSuffix}`;
+interface Month {
+  file: string; stem: string; year: number; order: number; slug: string;
+  name: string; hebrew: string; greg: string; pdf: string; preview: string | null;
 }
 
 const base = import.meta.env.BASE_URL;
+
+function parseMonth(file: string): Month {
+  const stem = file.replace(/\.pdf$/, '');
+  const parts = stem.split('_');
+  if (parts.length < 3) throw new Error(`Unexpected PDF name ${file}; expected <year>_<nn>_<slug>.pdf`);
+  const year = parseInt(parts[0], 10);
+  const slug = parts.slice(2).join('_').toLowerCase();
+  const name = slug.split('_')
+    .map(w => (w === 'i' || w === 'ii') ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1)).join(' ');
+  const g = GREG_MAP[slug];
+  if (!g || !HEBREW_MONTH[slug]) throw new Error(`Unknown month slug ${slug} in ${file}`);
+  const [y1, y2] = [year + g.offsets[0], year + g.offsets[1]];
+  const greg = y1 === y2 ? `${g.months[0]} – ${g.months[1]} ${y1}` : `${g.months[0]} ${y1} – ${g.months[1]} ${y2}`;
+  const hasPreview = fs.existsSync(path.join(previewsDir, `${stem}.jpg`));
+  return {
+    file, stem, year, slug, name, greg,
+    order: year * 100 + parseInt(parts[1], 10),
+    hebrew: `${HEBREW_MONTH[slug]} ${hebrewYear(year)}`,
+    pdf: `${base}pdfs/${file}`,
+    preview: hasPreview ? `${base}previews/${stem}.jpg` : null,
+  };
+}
+
+const months = files.map(parseMonth).sort((a, b) => a.order - b.order);
+// Match the current month by year + slug (month numbers shift in leap years).
+const current = months.find(m => m.year === currentHeYear && m.slug === currentSlug);
+const upcoming = current ? months.filter(m => m.order > current.order) : months;
+const past = current ? months.filter(m => m.order < current.order).reverse() : [];
+const pastByYear = [...new Set(past.map(m => m.year))].map(y => ({ year: y, items: past.filter(m => m.year === y) }));
 ---
 <Layout title="Browse">
   <HeroImage
@@ -107,98 +105,158 @@ const base = import.meta.env.BASE_URL;
     objectPosition="center 25%"
   />
 
-  {currentFiles.length > 0 && (
-    <section class="pdf-section">
-      <h2 class="section-title current">Current Month</h2>
-      {currentFiles.map(file => (
-        <div class="pdf-item">
-          <span class="pdf-icon">📄</span>
-          <span class="pdf-name">{displayName(file)}</span>
-          <a class="pdf-download" href={`${base}pdfs/${file}`} download={file}>↓ Download PDF</a>
+  {current && (
+    <section class="current" aria-labelledby="current-title">
+      <a class="sheet" href={current.pdf} target="_blank" rel="noopener" title="Open the full-size PDF">
+        {current.preview
+          ? <img src={current.preview} alt={`Chitas checklist for ${current.name} ${current.year}`} width="1000" height="1414" />
+          : <span class="sheet-missing">Preview not available</span>}
+      </a>
+      <div class="current-info">
+        <p class="eyebrow">This month</p>
+        <h2 id="current-title">{current.name} {current.year}</h2>
+        <p class="hebrew" lang="he" dir="rtl">{current.hebrew}</p>
+        <p class="greg">{current.greg}</p>
+        <div class="actions">
+          <a class="btn btn-primary" href={current.pdf} download={current.file}>Download PDF</a>
+          <a class="btn" href={current.pdf} target="_blank" rel="noopener">Open full size</a>
         </div>
-        <iframe class="pdf-viewer" src={`${base}pdfs/${file}`}></iframe>
-      ))}
+        <ul class="includes">
+          <li>Chumash with Rashi</li><li>Tehillim</li><li>Tanya</li><li>Rambam</li><li>Kitzur Shulchan Aruch Yomi</li>
+        </ul>
+        <p class="tip">One page. Prints on A4 or US Letter (choose “Fit to page”).</p>
+      </div>
     </section>
   )}
 
-  {upcomingFiles.length > 0 && (
-    <section class="pdf-section">
-      <h2 class="section-title">Upcoming</h2>
-      <div class="pdf-list">
-        {upcomingFiles.map(file => (
-          <div class="pdf-item">
-            <span class="pdf-icon">📄</span>
-            <span class="pdf-name">{displayName(file)}</span>
-            <a class="pdf-download" href={`${base}pdfs/${file}`} download={file}>↓ Download PDF</a>
-          </div>
+  {upcoming.length > 0 && (
+    <section class="block" aria-labelledby="upcoming-title">
+      <h2 class="block-title" id="upcoming-title">Coming up</h2>
+      <div class="cards">
+        {upcoming.map(m => (
+          <article class="card">
+            <a class="card-thumb" href={m.pdf} target="_blank" rel="noopener" title={`Open ${m.name} ${m.year}`}>
+              {m.preview && <img src={m.preview} alt="" loading="lazy" width="1000" height="1414" />}
+            </a>
+            <div class="card-body">
+              <h3>{m.name} {m.year}</h3>
+              <p class="card-he" lang="he" dir="rtl">{m.hebrew}</p>
+              <p class="card-meta">{m.greg}</p>
+              <a class="card-link" href={m.pdf} download={m.file}>Download PDF</a>
+            </div>
+          </article>
         ))}
       </div>
     </section>
   )}
 
-  {pastFiles.length > 0 && (
-    <section class="pdf-section">
+  {past.length > 0 && (
+    <section class="block archive">
       <details>
-        <summary class="section-title past">Past Months</summary>
-        <div class="pdf-list">
-          {pastFiles.map(file => (
-            <div class="pdf-item">
-              <span class="pdf-icon">📄</span>
-              <span class="pdf-name">{displayName(file)}</span>
-              <a class="pdf-download" href={`${base}pdfs/${file}`} download={file}>↓ Download PDF</a>
-            </div>
-          ))}
-        </div>
+        <summary class="block-title">Archive <span class="count">{past.length} months</span></summary>
+        {pastByYear.map(group => (
+          <div class="archive-year">
+            <h3>{group.year} <bdi lang="he">{hebrewYear(group.year)}</bdi></h3>
+            <ul>
+              {group.items.map(m => (
+                <li>
+                  <a href={m.pdf} target="_blank" rel="noopener">{m.name}</a>
+                  <span class="archive-greg">{m.greg}</span>
+                  <a class="archive-dl" href={m.pdf} download={m.file} aria-label={`Download ${m.name} ${m.year}`}>↓ PDF</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </details>
     </section>
   )}
 </Layout>
 
-
 <style>
-  .pdf-section {
-    margin-bottom: 1.5rem;
+  .current {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+    margin: 2rem 0 3rem;
   }
-
-  .section-title {
-    font-size: 1rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #555;
-    margin-bottom: 0.5rem;
-    padding-bottom: 0.25rem;
-    border-bottom: 1px solid #ddd;
-  }
-
-  .section-title.current {
-    color: #1a6b2f;
-  }
-
-  details > summary.section-title {
-    cursor: pointer;
-    list-style: none;
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-  }
-
-  details > summary.section-title::before {
-    content: '▶';
-    font-size: 0.65em;
-    transition: transform 0.15s;
-  }
-
-  details[open] > summary.section-title::before {
-    transform: rotate(90deg);
-  }
-
-  .pdf-viewer {
+  .sheet {
     display: block;
-    width: 100%;
-    height: 80vh;
-    border: 1px solid #ccc;
-    margin-top: 0.5rem;
+    background: #fff;
     border-radius: 4px;
+    box-shadow: 0 1px 2px rgba(15, 31, 61, .08), 0 8px 28px rgba(15, 31, 61, .14);
+    overflow: hidden;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .sheet:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgba(15, 31, 61, .08), 0 14px 36px rgba(15, 31, 61, .18); }
+  .sheet img { display: block; width: 100%; height: auto; }
+  .sheet-missing { display: block; padding: 4rem 1rem; text-align: center; color: var(--color-muted); }
+
+  .current-info { position: sticky; top: 1.5rem; }
+  .eyebrow {
+    font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--color-primary-light);
+  }
+  .current-info h2 { font-size: 2rem; line-height: 1.15; margin-top: .25rem; color: var(--color-text); }
+  .hebrew { font-family: var(--font-hebrew); font-size: 1.5rem; color: var(--color-primary); text-align: left; margin-top: .15rem; }
+  .greg { color: var(--color-muted); margin-top: .15rem; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.5rem 0; }
+  .btn {
+    display: inline-flex; align-items: center; padding: .6rem 1.1rem; border-radius: var(--radius);
+    border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-primary);
+    font-weight: 600; font-size: .9rem;
+  }
+  .btn:hover { text-decoration: none; border-color: var(--color-primary); }
+  .btn-primary { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+  .btn-primary:hover { background: var(--color-primary-light); }
+
+  .includes { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .includes li {
+    font-size: .8rem; padding: .2rem .6rem; border-radius: 999px; background: var(--color-tag-bg);
+    color: var(--color-muted);
+  }
+  .tip { font-size: .85rem; color: var(--color-muted); margin-top: 1.25rem; }
+
+  .block { margin-bottom: 2.5rem; }
+  .block-title {
+    font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--color-muted);
+    padding-bottom: .5rem; border-bottom: 1px solid var(--color-border); margin-bottom: 1.25rem;
+  }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.25rem; }
+  .card {
+    background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius);
+    overflow: hidden; display: flex; flex-direction: column; transition: box-shadow .15s;
+  }
+  .card:hover { box-shadow: 0 6px 18px rgba(15, 31, 61, .12); }
+  .card-thumb { display: block; aspect-ratio: 1000 / 620; overflow: hidden; border-bottom: 1px solid var(--color-border); background: #fff; }
+  .card-thumb img { display: block; width: 100%; height: auto; }
+  .card-body { padding: .8rem 1rem 1rem; }
+  .card-body h3 { font-size: 1.05rem; }
+  .card-meta { font-size: .82rem; color: var(--color-muted); }
+  .card-he { font-family: var(--font-hebrew); font-size: 1rem; color: var(--color-primary); text-align: left; }
+  .card-link { display: inline-block; margin-top: .5rem; font-size: .85rem; font-weight: 600; }
+
+  .archive summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: .5rem; }
+  .archive summary::-webkit-details-marker { display: none; }
+  .archive summary::before { content: '▸'; transition: transform .15s; }
+  .archive details[open] summary::before { transform: rotate(90deg); }
+  .archive .count { font-weight: 400; text-transform: none; letter-spacing: 0; }
+  .archive-year h3 { font-size: .95rem; margin: .5rem 0 .4rem; color: var(--color-text); }
+  .archive-year h3 bdi { font-family: var(--font-hebrew); font-weight: 400; color: var(--color-muted); margin-left: .35rem; }
+  .archive-year ul { list-style: none; margin-bottom: 1rem; }
+  .archive-year li {
+    display: flex; align-items: baseline; gap: 1rem; padding: .45rem .25rem; border-bottom: 1px solid #e3e9f3;
+    font-size: .92rem;
+  }
+  .archive-year li > a:first-child { font-weight: 500; min-width: 6rem; }
+  .archive-greg { color: var(--color-muted); flex: 1; font-size: .85rem; }
+  .archive-dl { font-size: .82rem; }
+
+  @media (max-width: 760px) {
+    .current { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    .current-info { position: static; order: -1; }
   }
 </style>

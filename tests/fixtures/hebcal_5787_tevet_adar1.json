@@ -1,0 +1,2854 @@
+{
+"source": "Hebcal REST API, CC BY 4.0, fetched 2026-12-28",
+"range": [
+"2026-12-06",
+"2027-03-13"
+],
+"items": [
+{
+"title": "26th of Kislev",
+"date": "2026-12-06",
+"hdate": "26 Kislev 5787",
+"category": "hebdate",
+"title_orig": "26 Kislev 5787"
+},
+{
+"title": "Psalms 119:97-119:176",
+"date": "2026-12-06",
+"hdate": "26 Kislev 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "139:5-11",
+"date": "2026-12-06",
+"hdate": "26 Kislev 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "139:5-139:11"
+},
+{
+"title": "Likkutei Amarim 2",
+"date": "2026-12-06",
+"hdate": "26 Kislev 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 2:1"
+},
+{
+"title": "Chanukah: 3 Candles",
+"date": "2026-12-06",
+"hdate": "26 Kislev 5787",
+"category": "holiday",
+"subcat": "major"
+},
+{
+"title": "27th of Kislev",
+"date": "2026-12-07",
+"hdate": "27 Kislev 5787",
+"category": "hebdate",
+"title_orig": "27 Kislev 5787"
+},
+{
+"title": "Psalms 120-134",
+"date": "2026-12-07",
+"hdate": "27 Kislev 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "139:12-19",
+"date": "2026-12-07",
+"hdate": "27 Kislev 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "139:12-139:19"
+},
+{
+"title": "Likkutei Amarim 3",
+"date": "2026-12-07",
+"hdate": "27 Kislev 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 3:1"
+},
+{
+"title": "Chanukah: 4 Candles",
+"date": "2026-12-07",
+"hdate": "27 Kislev 5787",
+"category": "holiday",
+"subcat": "major"
+},
+{
+"title": "28th of Kislev",
+"date": "2026-12-08",
+"hdate": "28 Kislev 5787",
+"category": "hebdate",
+"title_orig": "28 Kislev 5787"
+},
+{
+"title": "Psalms 135-139",
+"date": "2026-12-08",
+"hdate": "28 Kislev 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "139:20-E",
+"date": "2026-12-08",
+"hdate": "28 Kislev 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "139:20-139:E"
+},
+{
+"title": "Likkutei Amarim 3",
+"date": "2026-12-08",
+"hdate": "28 Kislev 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 3:8"
+},
+{
+"title": "Chanukah: 5 Candles",
+"date": "2026-12-08",
+"hdate": "28 Kislev 5787",
+"category": "holiday",
+"subcat": "major"
+},
+{
+"title": "29th of Kislev",
+"date": "2026-12-09",
+"hdate": "29 Kislev 5787",
+"category": "hebdate",
+"title_orig": "29 Kislev 5787"
+},
+{
+"title": "Psalms 140-144",
+"date": "2026-12-09",
+"hdate": "29 Kislev 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "32:23-E",
+"date": "2026-12-09",
+"hdate": "29 Kislev 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "32:23-32:E"
+},
+{
+"title": "Likkutei Amarim 4",
+"date": "2026-12-09",
+"hdate": "29 Kislev 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 4:1"
+},
+{
+"title": "Chanukah: 6 Candles",
+"date": "2026-12-09",
+"hdate": "29 Kislev 5787",
+"category": "holiday",
+"subcat": "major"
+},
+{
+"title": "30th of Kislev",
+"date": "2026-12-10",
+"hdate": "30 Kislev 5787",
+"category": "hebdate",
+"title_orig": "30 Kislev 5787"
+},
+{
+"title": "Chag HaBanot",
+"date": "2026-12-10",
+"hdate": "30 Kislev 5787",
+"category": "holiday",
+"subcat": "minor"
+},
+{
+"title": "Rosh Chodesh Tevet",
+"date": "2026-12-10",
+"hdate": "30 Kislev 5787",
+"category": "roshchodesh"
+},
+{
+"title": "Psalms 145-150",
+"date": "2026-12-10",
+"hdate": "30 Kislev 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "33:1-6",
+"date": "2026-12-10",
+"hdate": "30 Kislev 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "33:1-33:6"
+},
+{
+"title": "Likkutei Amarim 4",
+"date": "2026-12-10",
+"hdate": "30 Kislev 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 4:2"
+},
+{
+"title": "Chanukah: 7 Candles",
+"date": "2026-12-10",
+"hdate": "30 Kislev 5787",
+"category": "holiday",
+"subcat": "major"
+},
+{
+"title": "1st of Tevet, 5787",
+"date": "2026-12-11",
+"hdate": "1 Tevet 5787",
+"category": "hebdate",
+"title_orig": "1 Tevet 5787"
+},
+{
+"title": "Rosh Chodesh Tevet",
+"date": "2026-12-11",
+"hdate": "1 Tevet 5787",
+"category": "roshchodesh"
+},
+{
+"title": "Psalms 1-9",
+"date": "2026-12-11",
+"hdate": "1 Tevet 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "33:7-E",
+"date": "2026-12-11",
+"hdate": "1 Tevet 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "33:7-33:E"
+},
+{
+"title": "Likkutei Amarim 4",
+"date": "2026-12-11",
+"hdate": "1 Tevet 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 4:5"
+},
+{
+"title": "Chanukah: 8 Candles",
+"date": "2026-12-11",
+"hdate": "1 Tevet 5787",
+"category": "holiday",
+"subcat": "major"
+},
+{
+"title": "2nd of Tevet",
+"date": "2026-12-12",
+"hdate": "2 Tevet 5787",
+"category": "hebdate",
+"title_orig": "2 Tevet 5787"
+},
+{
+"title": "Parashat Miketz",
+"date": "2026-12-12",
+"hdate": "2 Tevet 5787",
+"category": "parashat"
+},
+{
+"title": "Chanukah: 8th Day",
+"date": "2026-12-12",
+"hdate": "2 Tevet 5787",
+"category": "holiday",
+"subcat": "major"
+},
+{
+"title": "Psalms 10-17",
+"date": "2026-12-12",
+"hdate": "2 Tevet 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "34:1-4",
+"date": "2026-12-12",
+"hdate": "2 Tevet 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "34:1-34:4"
+},
+{
+"title": "Likkutei Amarim 4",
+"date": "2026-12-12",
+"hdate": "2 Tevet 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 4:9"
+},
+{
+"title": "3rd of Tevet",
+"date": "2026-12-13",
+"hdate": "3 Tevet 5787",
+"category": "hebdate",
+"title_orig": "3 Tevet 5787"
+},
+{
+"title": "Psalms 18-22",
+"date": "2026-12-13",
+"hdate": "3 Tevet 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "34:5-13",
+"date": "2026-12-13",
+"hdate": "3 Tevet 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "34:5-34:13"
+},
+{
+"title": "Likkutei Amarim 4",
+"date": "2026-12-13",
+"hdate": "3 Tevet 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 4:12"
+},
+{
+"title": "4th of Tevet",
+"date": "2026-12-14",
+"hdate": "4 Tevet 5787",
+"category": "hebdate",
+"title_orig": "4 Tevet 5787"
+},
+{
+"title": "Psalms 23-28",
+"date": "2026-12-14",
+"hdate": "4 Tevet 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "34:14-35:7",
+"date": "2026-12-14",
+"hdate": "4 Tevet 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 5",
+"date": "2026-12-14",
+"hdate": "4 Tevet 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 5:1"
+},
+{
+"title": "5th of Tevet",
+"date": "2026-12-15",
+"hdate": "5 Tevet 5787",
+"category": "hebdate",
+"title_orig": "5 Tevet 5787"
+},
+{
+"title": "Psalms 29-34",
+"date": "2026-12-15",
+"hdate": "5 Tevet 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "35:8-36:10",
+"date": "2026-12-15",
+"hdate": "5 Tevet 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 6",
+"date": "2026-12-15",
+"hdate": "5 Tevet 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 6:1"
+},
+{
+"title": "6th of Tevet",
+"date": "2026-12-16",
+"hdate": "6 Tevet 5787",
+"category": "hebdate",
+"title_orig": "6 Tevet 5787"
+},
+{
+"title": "Psalms 35-38",
+"date": "2026-12-16",
+"hdate": "6 Tevet 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "36:11-26",
+"date": "2026-12-16",
+"hdate": "6 Tevet 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "36:11-36:26"
+},
+{
+"title": "Likkutei Amarim 6",
+"date": "2026-12-16",
+"hdate": "6 Tevet 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 6:4"
+},
+{
+"title": "7th of Tevet",
+"date": "2026-12-17",
+"hdate": "7 Tevet 5787",
+"category": "hebdate",
+"title_orig": "7 Tevet 5787"
+},
+{
+"title": "Psalms 39-43",
+"date": "2026-12-17",
+"hdate": "7 Tevet 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "36:27-37:9",
+"date": "2026-12-17",
+"hdate": "7 Tevet 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 6",
+"date": "2026-12-17",
+"hdate": "7 Tevet 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 6:8"
+},
+{
+"title": "8th of Tevet",
+"date": "2026-12-18",
+"hdate": "8 Tevet 5787",
+"category": "hebdate",
+"title_orig": "8 Tevet 5787"
+},
+{
+"title": "Psalms 44-48",
+"date": "2026-12-18",
+"hdate": "8 Tevet 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "37:10-38:8",
+"date": "2026-12-18",
+"hdate": "8 Tevet 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 7",
+"date": "2026-12-18",
+"hdate": "8 Tevet 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 7:1"
+},
+{
+"title": "9th of Tevet",
+"date": "2026-12-19",
+"hdate": "9 Tevet 5787",
+"category": "hebdate",
+"title_orig": "9 Tevet 5787"
+},
+{
+"title": "Parashat Vayigash",
+"date": "2026-12-19",
+"hdate": "9 Tevet 5787",
+"category": "parashat"
+},
+{
+"title": "Psalms 49-54",
+"date": "2026-12-19",
+"hdate": "9 Tevet 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "38:9-39:1",
+"date": "2026-12-19",
+"hdate": "9 Tevet 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 7",
+"date": "2026-12-19",
+"hdate": "9 Tevet 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 7:6"
+},
+{
+"title": "10th of Tevet",
+"date": "2026-12-20",
+"hdate": "10 Tevet 5787",
+"category": "hebdate",
+"title_orig": "10 Tevet 5787"
+},
+{
+"title": "Asara B’Tevet",
+"date": "2026-12-20",
+"hdate": "10 Tevet 5787",
+"category": "holiday",
+"subcat": "fast",
+"title_orig": "Asara B'Tevet"
+},
+{
+"title": "Psalms 55-59",
+"date": "2026-12-20",
+"hdate": "10 Tevet 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "121:1-5",
+"date": "2026-12-20",
+"hdate": "10 Tevet 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "121:1-121:5"
+},
+{
+"title": "Likkutei Amarim 7",
+"date": "2026-12-20",
+"hdate": "10 Tevet 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 7:12"
+},
+{
+"title": "11th of Tevet",
+"date": "2026-12-21",
+"hdate": "11 Tevet 5787",
+"category": "hebdate",
+"title_orig": "11 Tevet 5787"
+},
+{
+"title": "Psalms 60-65",
+"date": "2026-12-21",
+"hdate": "11 Tevet 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "39:2-40:4",
+"date": "2026-12-21",
+"hdate": "11 Tevet 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 8",
+"date": "2026-12-21",
+"hdate": "11 Tevet 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 8:1"
+},
+{
+"title": "12th of Tevet",
+"date": "2026-12-22",
+"hdate": "12 Tevet 5787",
+"category": "hebdate",
+"title_orig": "12 Tevet 5787"
+},
+{
+"title": "Psalms 66-68",
+"date": "2026-12-22",
+"hdate": "12 Tevet 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "40:5-13",
+"date": "2026-12-22",
+"hdate": "12 Tevet 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "40:5-40:13"
+},
+{
+"title": "Likkutei Amarim 9",
+"date": "2026-12-22",
+"hdate": "12 Tevet 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 9:1"
+},
+{
+"title": "13th of Tevet",
+"date": "2026-12-23",
+"hdate": "13 Tevet 5787",
+"category": "hebdate",
+"title_orig": "13 Tevet 5787"
+},
+{
+"title": "Psalms 69-71",
+"date": "2026-12-23",
+"hdate": "13 Tevet 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "40:14-E",
+"date": "2026-12-23",
+"hdate": "13 Tevet 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "40:14-40:E"
+},
+{
+"title": "Likkutei Amarim 9",
+"date": "2026-12-23",
+"hdate": "13 Tevet 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 9:5"
+},
+{
+"title": "14th of Tevet",
+"date": "2026-12-24",
+"hdate": "14 Tevet 5787",
+"category": "hebdate",
+"title_orig": "14 Tevet 5787"
+},
+{
+"title": "Psalms 72-76",
+"date": "2026-12-24",
+"hdate": "14 Tevet 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "41:1-7",
+"date": "2026-12-24",
+"hdate": "14 Tevet 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "41:1-41:7"
+},
+{
+"title": "Likkutei Amarim 9",
+"date": "2026-12-24",
+"hdate": "14 Tevet 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 9:6"
+},
+{
+"title": "15th of Tevet",
+"date": "2026-12-25",
+"hdate": "15 Tevet 5787",
+"category": "hebdate",
+"title_orig": "15 Tevet 5787"
+},
+{
+"title": "Psalms 77-78",
+"date": "2026-12-25",
+"hdate": "15 Tevet 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "41:8-42:5",
+"date": "2026-12-25",
+"hdate": "15 Tevet 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 10",
+"date": "2026-12-25",
+"hdate": "15 Tevet 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 10:1"
+},
+{
+"title": "16th of Tevet",
+"date": "2026-12-26",
+"hdate": "16 Tevet 5787",
+"category": "hebdate",
+"title_orig": "16 Tevet 5787"
+},
+{
+"title": "Parashat Vayechi",
+"date": "2026-12-26",
+"hdate": "16 Tevet 5787",
+"category": "parashat"
+},
+{
+"title": "Psalms 79-82",
+"date": "2026-12-26",
+"hdate": "16 Tevet 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "42:6-19",
+"date": "2026-12-26",
+"hdate": "16 Tevet 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "42:6-42:19"
+},
+{
+"title": "Likkutei Amarim 10",
+"date": "2026-12-26",
+"hdate": "16 Tevet 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 10:3"
+},
+{
+"title": "17th of Tevet",
+"date": "2026-12-27",
+"hdate": "17 Tevet 5787",
+"category": "hebdate",
+"title_orig": "17 Tevet 5787"
+},
+{
+"title": "Psalms 83-87",
+"date": "2026-12-27",
+"hdate": "17 Tevet 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "42:20-43:3",
+"date": "2026-12-27",
+"hdate": "17 Tevet 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 10",
+"date": "2026-12-27",
+"hdate": "17 Tevet 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 10:7"
+},
+{
+"title": "18th of Tevet",
+"date": "2026-12-28",
+"hdate": "18 Tevet 5787",
+"category": "hebdate",
+"title_orig": "18 Tevet 5787"
+},
+{
+"title": "Psalms 88-89",
+"date": "2026-12-28",
+"hdate": "18 Tevet 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "43:4-44:4",
+"date": "2026-12-28",
+"hdate": "18 Tevet 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 11",
+"date": "2026-12-28",
+"hdate": "18 Tevet 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 11:1"
+},
+{
+"title": "19th of Tevet",
+"date": "2026-12-29",
+"hdate": "19 Tevet 5787",
+"category": "hebdate",
+"title_orig": "19 Tevet 5787"
+},
+{
+"title": "Psalms 90-96",
+"date": "2026-12-29",
+"hdate": "19 Tevet 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "44:5-13",
+"date": "2026-12-29",
+"hdate": "19 Tevet 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "44:5-44:13"
+},
+{
+"title": "Likkutei Amarim 12",
+"date": "2026-12-29",
+"hdate": "19 Tevet 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 12:1"
+},
+{
+"title": "20th of Tevet",
+"date": "2026-12-30",
+"hdate": "20 Tevet 5787",
+"category": "hebdate",
+"title_orig": "20 Tevet 5787"
+},
+{
+"title": "Psalms 97-103",
+"date": "2026-12-30",
+"hdate": "20 Tevet 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "44:14-45:2",
+"date": "2026-12-30",
+"hdate": "20 Tevet 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 12",
+"date": "2026-12-30",
+"hdate": "20 Tevet 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 12:3"
+},
+{
+"title": "21st of Tevet",
+"date": "2026-12-31",
+"hdate": "21 Tevet 5787",
+"category": "hebdate",
+"title_orig": "21 Tevet 5787"
+},
+{
+"title": "Psalms 104-105",
+"date": "2026-12-31",
+"hdate": "21 Tevet 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "45:3-8",
+"date": "2026-12-31",
+"hdate": "21 Tevet 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "45:3-45:8"
+},
+{
+"title": "Likkutei Amarim 12",
+"date": "2026-12-31",
+"hdate": "21 Tevet 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 12:5"
+},
+{
+"title": "22nd of Tevet",
+"date": "2027-01-01",
+"hdate": "22 Tevet 5787",
+"category": "hebdate",
+"title_orig": "22 Tevet 5787"
+},
+{
+"title": "Psalms 106-107",
+"date": "2027-01-01",
+"hdate": "22 Tevet 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "45:9-16",
+"date": "2027-01-01",
+"hdate": "22 Tevet 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "45:9-45:16"
+},
+{
+"title": "Likkutei Amarim 12",
+"date": "2027-01-01",
+"hdate": "22 Tevet 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 12:7"
+},
+{
+"title": "23rd of Tevet",
+"date": "2027-01-02",
+"hdate": "23 Tevet 5787",
+"category": "hebdate",
+"title_orig": "23 Tevet 5787"
+},
+{
+"title": "Parashat Shemot",
+"date": "2027-01-02",
+"hdate": "23 Tevet 5787",
+"category": "parashat"
+},
+{
+"title": "Mevarchim Chodesh Sh’vat",
+"date": "2027-01-02",
+"hdate": "23 Tevet 5787",
+"category": "mevarchim",
+"title_orig": "Shabbat Mevarchim Chodesh Sh'vat"
+},
+{
+"title": "Psalms 108-112",
+"date": "2027-01-02",
+"hdate": "23 Tevet 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "45:17-46:3",
+"date": "2027-01-02",
+"hdate": "23 Tevet 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 12",
+"date": "2027-01-02",
+"hdate": "23 Tevet 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 12:10"
+},
+{
+"title": "24th of Tevet",
+"date": "2027-01-03",
+"hdate": "24 Tevet 5787",
+"category": "hebdate",
+"title_orig": "24 Tevet 5787"
+},
+{
+"title": "Psalms 113-118",
+"date": "2027-01-03",
+"hdate": "24 Tevet 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "46:4-16",
+"date": "2027-01-03",
+"hdate": "24 Tevet 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "46:4-46:16"
+},
+{
+"title": "Likkutei Amarim 13",
+"date": "2027-01-03",
+"hdate": "24 Tevet 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 13:1"
+},
+{
+"title": "25th of Tevet",
+"date": "2027-01-04",
+"hdate": "25 Tevet 5787",
+"category": "hebdate",
+"title_orig": "25 Tevet 5787"
+},
+{
+"title": "Psalms 119:1-119:96",
+"date": "2027-01-04",
+"hdate": "25 Tevet 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "46:17-29",
+"date": "2027-01-04",
+"hdate": "25 Tevet 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "46:17-46:29"
+},
+{
+"title": "Likkutei Amarim 13",
+"date": "2027-01-04",
+"hdate": "25 Tevet 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 13:5"
+},
+{
+"title": "26th of Tevet",
+"date": "2027-01-05",
+"hdate": "26 Tevet 5787",
+"category": "hebdate",
+"title_orig": "26 Tevet 5787"
+},
+{
+"title": "Psalms 119:97-119:176",
+"date": "2027-01-05",
+"hdate": "26 Tevet 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "46:30-40",
+"date": "2027-01-05",
+"hdate": "26 Tevet 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "46:30-46:40"
+},
+{
+"title": "Likkutei Amarim 14",
+"date": "2027-01-05",
+"hdate": "26 Tevet 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 14:1"
+},
+{
+"title": "27th of Tevet",
+"date": "2027-01-06",
+"hdate": "27 Tevet 5787",
+"category": "hebdate",
+"title_orig": "27 Tevet 5787"
+},
+{
+"title": "Psalms 120-134",
+"date": "2027-01-06",
+"hdate": "27 Tevet 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "46:41-47:7",
+"date": "2027-01-06",
+"hdate": "27 Tevet 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 14",
+"date": "2027-01-06",
+"hdate": "27 Tevet 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 14:2"
+},
+{
+"title": "28th of Tevet",
+"date": "2027-01-07",
+"hdate": "28 Tevet 5787",
+"category": "hebdate",
+"title_orig": "28 Tevet 5787"
+},
+{
+"title": "Psalms 135-139",
+"date": "2027-01-07",
+"hdate": "28 Tevet 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "47:8-21",
+"date": "2027-01-07",
+"hdate": "28 Tevet 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "47:8-47:21"
+},
+{
+"title": "Likkutei Amarim 14",
+"date": "2027-01-07",
+"hdate": "28 Tevet 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 14:4"
+},
+{
+"title": "29th of Tevet",
+"date": "2027-01-08",
+"hdate": "29 Tevet 5787",
+"category": "hebdate",
+"title_orig": "29 Tevet 5787"
+},
+{
+"title": "Psalms 140-150",
+"date": "2027-01-08",
+"hdate": "29 Tevet 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "47:22-48:5",
+"date": "2027-01-08",
+"hdate": "29 Tevet 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 15",
+"date": "2027-01-08",
+"hdate": "29 Tevet 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 15:1"
+},
+{
+"title": "1st of Sh’vat, 5787",
+"date": "2027-01-09",
+"hdate": "1 Sh'vat 5787",
+"category": "hebdate",
+"title_orig": "1 Sh'vat 5787"
+},
+{
+"title": "Parashat Vaera",
+"date": "2027-01-09",
+"hdate": "1 Sh'vat 5787",
+"category": "parashat"
+},
+{
+"title": "Rosh Chodesh Sh’vat",
+"date": "2027-01-09",
+"hdate": "1 Sh'vat 5787",
+"category": "roshchodesh",
+"title_orig": "Rosh Chodesh Sh'vat"
+},
+{
+"title": "Psalms 1-9",
+"date": "2027-01-09",
+"hdate": "1 Sh'vat 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "48:6-E",
+"date": "2027-01-09",
+"hdate": "1 Sh'vat 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "48:6-48:E"
+},
+{
+"title": "Likkutei Amarim 15",
+"date": "2027-01-09",
+"hdate": "1 Sh'vat 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 15:4"
+},
+{
+"title": "2nd of Sh’vat",
+"date": "2027-01-10",
+"hdate": "2 Sh'vat 5787",
+"category": "hebdate",
+"title_orig": "2 Sh'vat 5787"
+},
+{
+"title": "Psalms 10-17",
+"date": "2027-01-10",
+"hdate": "2 Sh'vat 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "49:1-6",
+"date": "2027-01-10",
+"hdate": "2 Sh'vat 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "49:1-49:6"
+},
+{
+"title": "Likkutei Amarim 15",
+"date": "2027-01-10",
+"hdate": "2 Sh'vat 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 15:9"
+},
+{
+"title": "3rd of Sh’vat",
+"date": "2027-01-11",
+"hdate": "3 Sh'vat 5787",
+"category": "hebdate",
+"title_orig": "3 Sh'vat 5787"
+},
+{
+"title": "Psalms 18-22",
+"date": "2027-01-11",
+"hdate": "3 Sh'vat 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "49:7-50:2",
+"date": "2027-01-11",
+"hdate": "3 Sh'vat 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 16",
+"date": "2027-01-11",
+"hdate": "3 Sh'vat 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 16:1"
+},
+{
+"title": "4th of Sh’vat",
+"date": "2027-01-12",
+"hdate": "4 Sh'vat 5787",
+"category": "hebdate",
+"title_orig": "4 Sh'vat 5787"
+},
+{
+"title": "Psalms 23-28",
+"date": "2027-01-12",
+"hdate": "4 Sh'vat 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "50:3-10",
+"date": "2027-01-12",
+"hdate": "4 Sh'vat 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "50:3-50:10"
+},
+{
+"title": "Likkutei Amarim 17",
+"date": "2027-01-12",
+"hdate": "4 Sh'vat 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 17:1"
+},
+{
+"title": "5th of Sh’vat",
+"date": "2027-01-13",
+"hdate": "5 Sh'vat 5787",
+"category": "hebdate",
+"title_orig": "5 Sh'vat 5787"
+},
+{
+"title": "Psalms 29-34",
+"date": "2027-01-13",
+"hdate": "5 Sh'vat 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "50:11-51:1",
+"date": "2027-01-13",
+"hdate": "5 Sh'vat 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 17",
+"date": "2027-01-13",
+"hdate": "5 Sh'vat 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 17:4"
+},
+{
+"title": "6th of Sh’vat",
+"date": "2027-01-14",
+"hdate": "6 Sh'vat 5787",
+"category": "hebdate",
+"title_orig": "6 Sh'vat 5787"
+},
+{
+"title": "Psalms 35-38",
+"date": "2027-01-14",
+"hdate": "6 Sh'vat 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "51:2-7",
+"date": "2027-01-14",
+"hdate": "6 Sh'vat 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "51:2-51:7"
+},
+{
+"title": "Likkutei Amarim 17",
+"date": "2027-01-14",
+"hdate": "6 Sh'vat 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 17:7"
+},
+{
+"title": "7th of Sh’vat",
+"date": "2027-01-15",
+"hdate": "7 Sh'vat 5787",
+"category": "hebdate",
+"title_orig": "7 Sh'vat 5787"
+},
+{
+"title": "Psalms 39-43",
+"date": "2027-01-15",
+"hdate": "7 Sh'vat 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "51:8-E",
+"date": "2027-01-15",
+"hdate": "7 Sh'vat 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "51:8-51:E"
+},
+{
+"title": "Likkutei Amarim 18",
+"date": "2027-01-15",
+"hdate": "7 Sh'vat 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 18:1"
+},
+{
+"title": "8th of Sh’vat",
+"date": "2027-01-16",
+"hdate": "8 Sh'vat 5787",
+"category": "hebdate",
+"title_orig": "8 Sh'vat 5787"
+},
+{
+"title": "Parashat Bo",
+"date": "2027-01-16",
+"hdate": "8 Sh'vat 5787",
+"category": "parashat"
+},
+{
+"title": "Psalms 44-48",
+"date": "2027-01-16",
+"hdate": "8 Sh'vat 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "52:1-7",
+"date": "2027-01-16",
+"hdate": "8 Sh'vat 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "52:1-52:7"
+},
+{
+"title": "Likkutei Amarim 18",
+"date": "2027-01-16",
+"hdate": "8 Sh'vat 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 18:4"
+},
+{
+"title": "9th of Sh’vat",
+"date": "2027-01-17",
+"hdate": "9 Sh'vat 5787",
+"category": "hebdate",
+"title_orig": "9 Sh'vat 5787"
+},
+{
+"title": "Psalms 49-54",
+"date": "2027-01-17",
+"hdate": "9 Sh'vat 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "52:8-15",
+"date": "2027-01-17",
+"hdate": "9 Sh'vat 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "52:8-52:15"
+},
+{
+"title": "Likkutei Amarim 18",
+"date": "2027-01-17",
+"hdate": "9 Sh'vat 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 18:9"
+},
+{
+"title": "10th of Sh’vat",
+"date": "2027-01-18",
+"hdate": "10 Sh'vat 5787",
+"category": "hebdate",
+"title_orig": "10 Sh'vat 5787"
+},
+{
+"title": "Psalms 55-59",
+"date": "2027-01-18",
+"hdate": "10 Sh'vat 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "52:16-53:2",
+"date": "2027-01-18",
+"hdate": "10 Sh'vat 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 19",
+"date": "2027-01-18",
+"hdate": "10 Sh'vat 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 19:1"
+},
+{
+"title": "11th of Sh’vat",
+"date": "2027-01-19",
+"hdate": "11 Sh'vat 5787",
+"category": "hebdate",
+"title_orig": "11 Sh'vat 5787"
+},
+{
+"title": "Psalms 60-65",
+"date": "2027-01-19",
+"hdate": "11 Sh'vat 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "53:3-54:3",
+"date": "2027-01-19",
+"hdate": "11 Sh'vat 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 20",
+"date": "2027-01-19",
+"hdate": "11 Sh'vat 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 20:1"
+},
+{
+"title": "12th of Sh’vat",
+"date": "2027-01-20",
+"hdate": "12 Sh'vat 5787",
+"category": "hebdate",
+"title_orig": "12 Sh'vat 5787"
+},
+{
+"title": "Psalms 66-68",
+"date": "2027-01-20",
+"hdate": "12 Sh'vat 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "54:4-55:1",
+"date": "2027-01-20",
+"hdate": "12 Sh'vat 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 20",
+"date": "2027-01-20",
+"hdate": "12 Sh'vat 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 20:4"
+},
+{
+"title": "13th of Sh’vat",
+"date": "2027-01-21",
+"hdate": "13 Sh'vat 5787",
+"category": "hebdate",
+"title_orig": "13 Sh'vat 5787"
+},
+{
+"title": "Psalms 69-71",
+"date": "2027-01-21",
+"hdate": "13 Sh'vat 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "55:2-56:5",
+"date": "2027-01-21",
+"hdate": "13 Sh'vat 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 20",
+"date": "2027-01-21",
+"hdate": "13 Sh'vat 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 20:6"
+},
+{
+"title": "14th of Sh’vat",
+"date": "2027-01-22",
+"hdate": "14 Sh'vat 5787",
+"category": "hebdate",
+"title_orig": "14 Sh'vat 5787"
+},
+{
+"title": "Psalms 72-76",
+"date": "2027-01-22",
+"hdate": "14 Sh'vat 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "56:6-57:5",
+"date": "2027-01-22",
+"hdate": "14 Sh'vat 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 21",
+"date": "2027-01-22",
+"hdate": "14 Sh'vat 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 21:1"
+},
+{
+"title": "15th of Sh’vat",
+"date": "2027-01-23",
+"hdate": "15 Sh'vat 5787",
+"category": "hebdate",
+"title_orig": "15 Sh'vat 5787"
+},
+{
+"title": "Parashat Beshalach",
+"date": "2027-01-23",
+"hdate": "15 Sh'vat 5787",
+"category": "parashat"
+},
+{
+"title": "Shabbat Shirah",
+"date": "2027-01-23",
+"hdate": "15 Sh'vat 5787",
+"category": "holiday",
+"subcat": "shabbat"
+},
+{
+"title": "Tu BiShvat",
+"date": "2027-01-23",
+"hdate": "15 Sh'vat 5787",
+"category": "holiday",
+"subcat": "minor"
+},
+{
+"title": "Psalms 77-78",
+"date": "2027-01-23",
+"hdate": "15 Sh'vat 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "57:6-58:7",
+"date": "2027-01-23",
+"hdate": "15 Sh'vat 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 21",
+"date": "2027-01-23",
+"hdate": "15 Sh'vat 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 21:5"
+},
+{
+"title": "16th of Sh’vat",
+"date": "2027-01-24",
+"hdate": "16 Sh'vat 5787",
+"category": "hebdate",
+"title_orig": "16 Sh'vat 5787"
+},
+{
+"title": "Psalms 79-82",
+"date": "2027-01-24",
+"hdate": "16 Sh'vat 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "58:8-59:1",
+"date": "2027-01-24",
+"hdate": "16 Sh'vat 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 21",
+"date": "2027-01-24",
+"hdate": "16 Sh'vat 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 21:7"
+},
+{
+"title": "17th of Sh’vat",
+"date": "2027-01-25",
+"hdate": "17 Sh'vat 5787",
+"category": "hebdate",
+"title_orig": "17 Sh'vat 5787"
+},
+{
+"title": "Psalms 83-87",
+"date": "2027-01-25",
+"hdate": "17 Sh'vat 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "59:2-8",
+"date": "2027-01-25",
+"hdate": "17 Sh'vat 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "59:2-59:8"
+},
+{
+"title": "Likkutei Amarim 22",
+"date": "2027-01-25",
+"hdate": "17 Sh'vat 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 22:1"
+},
+{
+"title": "18th of Sh’vat",
+"date": "2027-01-26",
+"hdate": "18 Sh'vat 5787",
+"category": "hebdate",
+"title_orig": "18 Sh'vat 5787"
+},
+{
+"title": "Psalms 88-89",
+"date": "2027-01-26",
+"hdate": "18 Sh'vat 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "59:9-19",
+"date": "2027-01-26",
+"hdate": "18 Sh'vat 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "59:9-59:19"
+},
+{
+"title": "Likkutei Amarim 23",
+"date": "2027-01-26",
+"hdate": "18 Sh'vat 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 23:1"
+},
+{
+"title": "19th of Sh’vat",
+"date": "2027-01-27",
+"hdate": "19 Sh'vat 5787",
+"category": "hebdate",
+"title_orig": "19 Sh'vat 5787"
+},
+{
+"title": "Psalms 90-96",
+"date": "2027-01-27",
+"hdate": "19 Sh'vat 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "59:20-60:5",
+"date": "2027-01-27",
+"hdate": "19 Sh'vat 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 23",
+"date": "2027-01-27",
+"hdate": "19 Sh'vat 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 23:4"
+},
+{
+"title": "20th of Sh’vat",
+"date": "2027-01-28",
+"hdate": "20 Sh'vat 5787",
+"category": "hebdate",
+"title_orig": "20 Sh'vat 5787"
+},
+{
+"title": "Psalms 97-103",
+"date": "2027-01-28",
+"hdate": "20 Sh'vat 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "60:6-13",
+"date": "2027-01-28",
+"hdate": "20 Sh'vat 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "60:6-60:13"
+},
+{
+"title": "Likkutei Amarim 23",
+"date": "2027-01-28",
+"hdate": "20 Sh'vat 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 23:5"
+},
+{
+"title": "21st of Sh’vat",
+"date": "2027-01-29",
+"hdate": "21 Sh'vat 5787",
+"category": "hebdate",
+"title_orig": "21 Sh'vat 5787"
+},
+{
+"title": "Psalms 104-105",
+"date": "2027-01-29",
+"hdate": "21 Sh'vat 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "60:14-61:5",
+"date": "2027-01-29",
+"hdate": "21 Sh'vat 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 23",
+"date": "2027-01-29",
+"hdate": "21 Sh'vat 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 23:8"
+},
+{
+"title": "22nd of Sh’vat",
+"date": "2027-01-30",
+"hdate": "22 Sh'vat 5787",
+"category": "hebdate",
+"title_orig": "22 Sh'vat 5787"
+},
+{
+"title": "Parashat Yitro",
+"date": "2027-01-30",
+"hdate": "22 Sh'vat 5787",
+"category": "parashat"
+},
+{
+"title": "Psalms 106-107",
+"date": "2027-01-30",
+"hdate": "22 Sh'vat 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "61:6-62:3",
+"date": "2027-01-30",
+"hdate": "22 Sh'vat 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 23",
+"date": "2027-01-30",
+"hdate": "22 Sh'vat 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 23:10"
+},
+{
+"title": "23rd of Sh’vat",
+"date": "2027-01-31",
+"hdate": "23 Sh'vat 5787",
+"category": "hebdate",
+"title_orig": "23 Sh'vat 5787"
+},
+{
+"title": "Psalms 108-112",
+"date": "2027-01-31",
+"hdate": "23 Sh'vat 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "62:4-14",
+"date": "2027-01-31",
+"hdate": "23 Sh'vat 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "62:4-62:14"
+},
+{
+"title": "Likkutei Amarim 23",
+"date": "2027-01-31",
+"hdate": "23 Sh'vat 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 23:13"
+},
+{
+"title": "24th of Sh’vat",
+"date": "2027-02-01",
+"hdate": "24 Sh'vat 5787",
+"category": "hebdate",
+"title_orig": "24 Sh'vat 5787"
+},
+{
+"title": "Psalms 113-118",
+"date": "2027-02-01",
+"hdate": "24 Sh'vat 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "62:15-63:1",
+"date": "2027-02-01",
+"hdate": "24 Sh'vat 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 24",
+"date": "2027-02-01",
+"hdate": "24 Sh'vat 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 24:1"
+},
+{
+"title": "25th of Sh’vat",
+"date": "2027-02-02",
+"hdate": "25 Sh'vat 5787",
+"category": "hebdate",
+"title_orig": "25 Sh'vat 5787"
+},
+{
+"title": "Psalms 119:1-119:96",
+"date": "2027-02-02",
+"hdate": "25 Sh'vat 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "63:2-64:E",
+"date": "2027-02-02",
+"hdate": "25 Sh'vat 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 25",
+"date": "2027-02-02",
+"hdate": "25 Sh'vat 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 25:1"
+},
+{
+"title": "26th of Sh’vat",
+"date": "2027-02-03",
+"hdate": "26 Sh'vat 5787",
+"category": "hebdate",
+"title_orig": "26 Sh'vat 5787"
+},
+{
+"title": "Psalms 119:97-119:176",
+"date": "2027-02-03",
+"hdate": "26 Sh'vat 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "65:1-8",
+"date": "2027-02-03",
+"hdate": "26 Sh'vat 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "65:1-65:8"
+},
+{
+"title": "Likkutei Amarim 25",
+"date": "2027-02-03",
+"hdate": "26 Sh'vat 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 25:4"
+},
+{
+"title": "27th of Sh’vat",
+"date": "2027-02-04",
+"hdate": "27 Sh'vat 5787",
+"category": "hebdate",
+"title_orig": "27 Sh'vat 5787"
+},
+{
+"title": "Psalms 120-134",
+"date": "2027-02-04",
+"hdate": "27 Sh'vat 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "65:9-15",
+"date": "2027-02-04",
+"hdate": "27 Sh'vat 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "65:9-65:15"
+},
+{
+"title": "Likkutei Amarim 25",
+"date": "2027-02-04",
+"hdate": "27 Sh'vat 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 25:6"
+},
+{
+"title": "28th of Sh’vat",
+"date": "2027-02-05",
+"hdate": "28 Sh'vat 5787",
+"category": "hebdate",
+"title_orig": "28 Sh'vat 5787"
+},
+{
+"title": "Psalms 135-139",
+"date": "2027-02-05",
+"hdate": "28 Sh'vat 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "65:16-22",
+"date": "2027-02-05",
+"hdate": "28 Sh'vat 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "65:16-65:22"
+},
+{
+"title": "Likkutei Amarim 25",
+"date": "2027-02-05",
+"hdate": "28 Sh'vat 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 25:7"
+},
+{
+"title": "29th of Sh’vat",
+"date": "2027-02-06",
+"hdate": "29 Sh'vat 5787",
+"category": "hebdate",
+"title_orig": "29 Sh'vat 5787"
+},
+{
+"title": "Parashat Mishpatim",
+"date": "2027-02-06",
+"hdate": "29 Sh'vat 5787",
+"category": "parashat"
+},
+{
+"title": "Mevarchim Chodesh Adar I",
+"date": "2027-02-06",
+"hdate": "29 Sh'vat 5787",
+"category": "mevarchim",
+"title_orig": "Shabbat Mevarchim Chodesh Adar I"
+},
+{
+"title": "Psalms 140-144",
+"date": "2027-02-06",
+"hdate": "29 Sh'vat 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "65:23-E",
+"date": "2027-02-06",
+"hdate": "29 Sh'vat 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "65:23-65:E"
+},
+{
+"title": "Likkutei Amarim 25",
+"date": "2027-02-06",
+"hdate": "29 Sh'vat 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 25:10"
+},
+{
+"title": "30th of Sh’vat",
+"date": "2027-02-07",
+"hdate": "30 Sh'vat 5787",
+"category": "hebdate",
+"title_orig": "30 Sh'vat 5787"
+},
+{
+"title": "Rosh Chodesh Adar I",
+"date": "2027-02-07",
+"hdate": "30 Sh'vat 5787",
+"category": "roshchodesh"
+},
+{
+"title": "Psalms 145-150",
+"date": "2027-02-07",
+"hdate": "30 Sh'vat 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "66:1-6",
+"date": "2027-02-07",
+"hdate": "30 Sh'vat 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "66:1-66:6"
+},
+{
+"title": "Likkutei Amarim 25",
+"date": "2027-02-07",
+"hdate": "30 Sh'vat 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 25:15"
+},
+{
+"title": "1st of Adar I, 5787",
+"date": "2027-02-08",
+"hdate": "1 Adar I 5787",
+"category": "hebdate",
+"title_orig": "1 Adar I 5787"
+},
+{
+"title": "Rosh Chodesh Adar I",
+"date": "2027-02-08",
+"hdate": "1 Adar I 5787",
+"category": "roshchodesh"
+},
+{
+"title": "Psalms 1-9",
+"date": "2027-02-08",
+"hdate": "1 Adar I 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "66:7-10",
+"date": "2027-02-08",
+"hdate": "1 Adar I 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "66:7-66:10"
+},
+{
+"title": "Likkutei Amarim 26",
+"date": "2027-02-08",
+"hdate": "1 Adar I 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 26:1"
+},
+{
+"title": "2nd of Adar I",
+"date": "2027-02-09",
+"hdate": "2 Adar I 5787",
+"category": "hebdate",
+"title_orig": "2 Adar I 5787"
+},
+{
+"title": "Psalms 10-17",
+"date": "2027-02-09",
+"hdate": "2 Adar I 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "66:11-67:5",
+"date": "2027-02-09",
+"hdate": "2 Adar I 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 27",
+"date": "2027-02-09",
+"hdate": "2 Adar I 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 27:1"
+},
+{
+"title": "3rd of Adar I",
+"date": "2027-02-10",
+"hdate": "3 Adar I 5787",
+"category": "hebdate",
+"title_orig": "3 Adar I 5787"
+},
+{
+"title": "Psalms 18-22",
+"date": "2027-02-10",
+"hdate": "3 Adar I 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "67:6-E",
+"date": "2027-02-10",
+"hdate": "3 Adar I 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "67:6-67:E"
+},
+{
+"title": "Likkutei Amarim 27",
+"date": "2027-02-10",
+"hdate": "3 Adar I 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 27:3"
+},
+{
+"title": "4th of Adar I",
+"date": "2027-02-11",
+"hdate": "4 Adar I 5787",
+"category": "hebdate",
+"title_orig": "4 Adar I 5787"
+},
+{
+"title": "Psalms 23-28",
+"date": "2027-02-11",
+"hdate": "4 Adar I 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "68:1-7",
+"date": "2027-02-11",
+"hdate": "4 Adar I 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "68:1-68:7"
+},
+{
+"title": "Likkutei Amarim 27",
+"date": "2027-02-11",
+"hdate": "4 Adar I 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 27:4"
+},
+{
+"title": "5th of Adar I",
+"date": "2027-02-12",
+"hdate": "5 Adar I 5787",
+"category": "hebdate",
+"title_orig": "5 Adar I 5787"
+},
+{
+"title": "Psalms 29-34",
+"date": "2027-02-12",
+"hdate": "5 Adar I 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "68:8-69:1",
+"date": "2027-02-12",
+"hdate": "5 Adar I 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 27",
+"date": "2027-02-12",
+"hdate": "5 Adar I 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 27:8"
+},
+{
+"title": "6th of Adar I",
+"date": "2027-02-13",
+"hdate": "6 Adar I 5787",
+"category": "hebdate",
+"title_orig": "6 Adar I 5787"
+},
+{
+"title": "Parashat Terumah",
+"date": "2027-02-13",
+"hdate": "6 Adar I 5787",
+"category": "parashat"
+},
+{
+"title": "Psalms 35-38",
+"date": "2027-02-13",
+"hdate": "6 Adar I 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "69:2-7",
+"date": "2027-02-13",
+"hdate": "6 Adar I 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "69:2-69:7"
+},
+{
+"title": "Likkutei Amarim 27",
+"date": "2027-02-13",
+"hdate": "6 Adar I 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 27:11"
+},
+{
+"title": "7th of Adar I",
+"date": "2027-02-14",
+"hdate": "7 Adar I 5787",
+"category": "hebdate",
+"title_orig": "7 Adar I 5787"
+},
+{
+"title": "Psalms 39-43",
+"date": "2027-02-14",
+"hdate": "7 Adar I 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "69:8-70:E",
+"date": "2027-02-14",
+"hdate": "7 Adar I 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 27",
+"date": "2027-02-14",
+"hdate": "7 Adar I 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 27:12"
+},
+{
+"title": "8th of Adar I",
+"date": "2027-02-15",
+"hdate": "8 Adar I 5787",
+"category": "hebdate",
+"title_orig": "8 Adar I 5787"
+},
+{
+"title": "Psalms 44-48",
+"date": "2027-02-15",
+"hdate": "8 Adar I 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "71:1-4",
+"date": "2027-02-15",
+"hdate": "8 Adar I 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "71:1-71:4"
+},
+{
+"title": "Likkutei Amarim 28",
+"date": "2027-02-15",
+"hdate": "8 Adar I 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 28:1"
+},
+{
+"title": "9th of Adar I",
+"date": "2027-02-16",
+"hdate": "9 Adar I 5787",
+"category": "hebdate",
+"title_orig": "9 Adar I 5787"
+},
+{
+"title": "Psalms 49-54",
+"date": "2027-02-16",
+"hdate": "9 Adar I 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "71:5-72:4",
+"date": "2027-02-16",
+"hdate": "9 Adar I 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 29",
+"date": "2027-02-16",
+"hdate": "9 Adar I 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 29:1"
+},
+{
+"title": "10th of Adar I",
+"date": "2027-02-17",
+"hdate": "10 Adar I 5787",
+"category": "hebdate",
+"title_orig": "10 Adar I 5787"
+},
+{
+"title": "Psalms 55-59",
+"date": "2027-02-17",
+"hdate": "10 Adar I 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "72:5-10",
+"date": "2027-02-17",
+"hdate": "10 Adar I 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "72:5-72:10"
+},
+{
+"title": "Likkutei Amarim 29",
+"date": "2027-02-17",
+"hdate": "10 Adar I 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 29:5"
+},
+{
+"title": "11th of Adar I",
+"date": "2027-02-18",
+"hdate": "11 Adar I 5787",
+"category": "hebdate",
+"title_orig": "11 Adar I 5787"
+},
+{
+"title": "Psalms 60-65",
+"date": "2027-02-18",
+"hdate": "11 Adar I 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "140:1-141:3",
+"date": "2027-02-18",
+"hdate": "11 Adar I 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 29",
+"date": "2027-02-18",
+"hdate": "11 Adar I 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 29:8"
+},
+{
+"title": "12th of Adar I",
+"date": "2027-02-19",
+"hdate": "12 Adar I 5787",
+"category": "hebdate",
+"title_orig": "12 Adar I 5787"
+},
+{
+"title": "Psalms 66-68",
+"date": "2027-02-19",
+"hdate": "12 Adar I 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "141:4-13",
+"date": "2027-02-19",
+"hdate": "12 Adar I 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "141:4-141:13"
+},
+{
+"title": "Likkutei Amarim 29",
+"date": "2027-02-19",
+"hdate": "12 Adar I 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 29:9"
+},
+{
+"title": "13th of Adar I",
+"date": "2027-02-20",
+"hdate": "13 Adar I 5787",
+"category": "hebdate",
+"title_orig": "13 Adar I 5787"
+},
+{
+"title": "Parashat Tetzaveh",
+"date": "2027-02-20",
+"hdate": "13 Adar I 5787",
+"category": "parashat"
+},
+{
+"title": "Psalms 69-71",
+"date": "2027-02-20",
+"hdate": "13 Adar I 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "141:14-21",
+"date": "2027-02-20",
+"hdate": "13 Adar I 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "141:14-141:21"
+},
+{
+"title": "Likkutei Amarim 29",
+"date": "2027-02-20",
+"hdate": "13 Adar I 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 29:12"
+},
+{
+"title": "14th of Adar I",
+"date": "2027-02-21",
+"hdate": "14 Adar I 5787",
+"category": "hebdate",
+"title_orig": "14 Adar I 5787"
+},
+{
+"title": "Purim Katan",
+"date": "2027-02-21",
+"hdate": "14 Adar I 5787",
+"category": "holiday",
+"subcat": "minor"
+},
+{
+"title": "Psalms 72-76",
+"date": "2027-02-21",
+"hdate": "14 Adar I 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "141:22-142:5",
+"date": "2027-02-21",
+"hdate": "14 Adar I 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 29",
+"date": "2027-02-21",
+"hdate": "14 Adar I 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 29:15"
+},
+{
+"title": "15th of Adar I",
+"date": "2027-02-22",
+"hdate": "15 Adar I 5787",
+"category": "hebdate",
+"title_orig": "15 Adar I 5787"
+},
+{
+"title": "Shushan Purim Katan",
+"date": "2027-02-22",
+"hdate": "15 Adar I 5787",
+"category": "holiday",
+"subcat": "minor"
+},
+{
+"title": "Psalms 77-78",
+"date": "2027-02-22",
+"hdate": "15 Adar I 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "142:6-E",
+"date": "2027-02-22",
+"hdate": "15 Adar I 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "142:6-142:E"
+},
+{
+"title": "Likkutei Amarim 29",
+"date": "2027-02-22",
+"hdate": "15 Adar I 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 29:17"
+},
+{
+"title": "16th of Adar I",
+"date": "2027-02-23",
+"hdate": "16 Adar I 5787",
+"category": "hebdate",
+"title_orig": "16 Adar I 5787"
+},
+{
+"title": "Psalms 79-82",
+"date": "2027-02-23",
+"hdate": "16 Adar I 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "72:11-19",
+"date": "2027-02-23",
+"hdate": "16 Adar I 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "72:11-72:19"
+},
+{
+"title": "Likkutei Amarim 30",
+"date": "2027-02-23",
+"hdate": "16 Adar I 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 30:1"
+},
+{
+"title": "17th of Adar I",
+"date": "2027-02-24",
+"hdate": "17 Adar I 5787",
+"category": "hebdate",
+"title_orig": "17 Adar I 5787"
+},
+{
+"title": "Psalms 83-87",
+"date": "2027-02-24",
+"hdate": "17 Adar I 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "72:20-73:4",
+"date": "2027-02-24",
+"hdate": "17 Adar I 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 30",
+"date": "2027-02-24",
+"hdate": "17 Adar I 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 30:4"
+},
+{
+"title": "18th of Adar I",
+"date": "2027-02-25",
+"hdate": "18 Adar I 5787",
+"category": "hebdate",
+"title_orig": "18 Adar I 5787"
+},
+{
+"title": "Psalms 88-89",
+"date": "2027-02-25",
+"hdate": "18 Adar I 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "73:5-E",
+"date": "2027-02-25",
+"hdate": "18 Adar I 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "73:5-73:E"
+},
+{
+"title": "Likkutei Amarim 30",
+"date": "2027-02-25",
+"hdate": "18 Adar I 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 30:6"
+},
+{
+"title": "19th of Adar I",
+"date": "2027-02-26",
+"hdate": "19 Adar I 5787",
+"category": "hebdate",
+"title_orig": "19 Adar I 5787"
+},
+{
+"title": "Psalms 90-96",
+"date": "2027-02-26",
+"hdate": "19 Adar I 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "74:1-75:3",
+"date": "2027-02-26",
+"hdate": "19 Adar I 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 30",
+"date": "2027-02-26",
+"hdate": "19 Adar I 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 30:8"
+},
+{
+"title": "20th of Adar I",
+"date": "2027-02-27",
+"hdate": "20 Adar I 5787",
+"category": "hebdate",
+"title_orig": "20 Adar I 5787"
+},
+{
+"title": "Parashat Ki Tisa",
+"date": "2027-02-27",
+"hdate": "20 Adar I 5787",
+"category": "parashat"
+},
+{
+"title": "Psalms 97-103",
+"date": "2027-02-27",
+"hdate": "20 Adar I 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "75:4-9",
+"date": "2027-02-27",
+"hdate": "20 Adar I 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "75:4-75:9"
+},
+{
+"title": "Likkutei Amarim 30",
+"date": "2027-02-27",
+"hdate": "20 Adar I 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 30:14"
+},
+{
+"title": "21st of Adar I",
+"date": "2027-02-28",
+"hdate": "21 Adar I 5787",
+"category": "hebdate",
+"title_orig": "21 Adar I 5787"
+},
+{
+"title": "Psalms 104-105",
+"date": "2027-02-28",
+"hdate": "21 Adar I 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "75:10-76:4",
+"date": "2027-02-28",
+"hdate": "21 Adar I 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 30",
+"date": "2027-02-28",
+"hdate": "21 Adar I 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 30:17"
+},
+{
+"title": "22nd of Adar I",
+"date": "2027-03-01",
+"hdate": "22 Adar I 5787",
+"category": "hebdate",
+"title_orig": "22 Adar I 5787"
+},
+{
+"title": "Psalms 106-107",
+"date": "2027-03-01",
+"hdate": "22 Adar I 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "76:5-13",
+"date": "2027-03-01",
+"hdate": "22 Adar I 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "76:5-76:13"
+},
+{
+"title": "Likkutei Amarim 31",
+"date": "2027-03-01",
+"hdate": "22 Adar I 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 31:1"
+},
+{
+"title": "23rd of Adar I",
+"date": "2027-03-02",
+"hdate": "23 Adar I 5787",
+"category": "hebdate",
+"title_orig": "23 Adar I 5787"
+},
+{
+"title": "Psalms 108-112",
+"date": "2027-03-02",
+"hdate": "23 Adar I 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "107:1-108:3",
+"date": "2027-03-02",
+"hdate": "23 Adar I 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 32",
+"date": "2027-03-02",
+"hdate": "23 Adar I 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 32:1"
+},
+{
+"title": "24th of Adar I",
+"date": "2027-03-03",
+"hdate": "24 Adar I 5787",
+"category": "hebdate",
+"title_orig": "24 Adar I 5787"
+},
+{
+"title": "Psalms 113-118",
+"date": "2027-03-03",
+"hdate": "24 Adar I 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "108:4-109:6",
+"date": "2027-03-03",
+"hdate": "24 Adar I 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 32",
+"date": "2027-03-03",
+"hdate": "24 Adar I 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 32:2"
+},
+{
+"title": "25th of Adar I",
+"date": "2027-03-04",
+"hdate": "25 Adar I 5787",
+"category": "hebdate",
+"title_orig": "25 Adar I 5787"
+},
+{
+"title": "Psalms 119:1-119:96",
+"date": "2027-03-04",
+"hdate": "25 Adar I 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "109:7-110:5",
+"date": "2027-03-04",
+"hdate": "25 Adar I 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 32",
+"date": "2027-03-04",
+"hdate": "25 Adar I 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 32:3"
+},
+{
+"title": "26th of Adar I",
+"date": "2027-03-05",
+"hdate": "26 Adar I 5787",
+"category": "hebdate",
+"title_orig": "26 Adar I 5787"
+},
+{
+"title": "Psalms 119:97-119:176",
+"date": "2027-03-05",
+"hdate": "26 Adar I 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "110:6-12",
+"date": "2027-03-05",
+"hdate": "26 Adar I 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "110:6-110:12"
+},
+{
+"title": "Likkutei Amarim 32",
+"date": "2027-03-05",
+"hdate": "26 Adar I 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 32:4"
+},
+{
+"title": "27th of Adar I",
+"date": "2027-03-06",
+"hdate": "27 Adar I 5787",
+"category": "hebdate",
+"title_orig": "27 Adar I 5787"
+},
+{
+"title": "Parashat Vayakhel",
+"date": "2027-03-06",
+"hdate": "27 Adar I 5787",
+"category": "parashat"
+},
+{
+"title": "Shabbat Shekalim",
+"date": "2027-03-06",
+"hdate": "27 Adar I 5787",
+"category": "holiday",
+"subcat": "shabbat"
+},
+{
+"title": "Mevarchim Chodesh Adar II",
+"date": "2027-03-06",
+"hdate": "27 Adar I 5787",
+"category": "mevarchim",
+"title_orig": "Shabbat Mevarchim Chodesh Adar II"
+},
+{
+"title": "Psalms 120-134",
+"date": "2027-03-06",
+"hdate": "27 Adar I 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "110:13-111:6",
+"date": "2027-03-06",
+"hdate": "27 Adar I 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 32",
+"date": "2027-03-06",
+"hdate": "27 Adar I 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 32:5"
+},
+{
+"title": "28th of Adar I",
+"date": "2027-03-07",
+"hdate": "28 Adar I 5787",
+"category": "hebdate",
+"title_orig": "28 Adar I 5787"
+},
+{
+"title": "Psalms 135-139",
+"date": "2027-03-07",
+"hdate": "28 Adar I 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "111:7-13",
+"date": "2027-03-07",
+"hdate": "28 Adar I 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "111:7-111:13"
+},
+{
+"title": "Likkutei Amarim 32",
+"date": "2027-03-07",
+"hdate": "28 Adar I 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 32:6"
+},
+{
+"title": "29th of Adar I",
+"date": "2027-03-08",
+"hdate": "29 Adar I 5787",
+"category": "hebdate",
+"title_orig": "29 Adar I 5787"
+},
+{
+"title": "Psalms 140-144",
+"date": "2027-03-08",
+"hdate": "29 Adar I 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "111:14-112:4",
+"date": "2027-03-08",
+"hdate": "29 Adar I 5787",
+"category": "kitzurShulchanAruch"
+},
+{
+"title": "Likkutei Amarim 33",
+"date": "2027-03-08",
+"hdate": "29 Adar I 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 33:1"
+},
+{
+"title": "30th of Adar I",
+"date": "2027-03-09",
+"hdate": "30 Adar I 5787",
+"category": "hebdate",
+"title_orig": "30 Adar I 5787"
+},
+{
+"title": "Rosh Chodesh Adar II",
+"date": "2027-03-09",
+"hdate": "30 Adar I 5787",
+"category": "roshchodesh"
+},
+{
+"title": "Psalms 145-150",
+"date": "2027-03-09",
+"hdate": "30 Adar I 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "Likkutei Amarim 34",
+"date": "2027-03-09",
+"hdate": "30 Adar I 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 34:1"
+},
+{
+"title": "1st of Adar II, 5787",
+"date": "2027-03-10",
+"hdate": "1 Adar II 5787",
+"category": "hebdate",
+"title_orig": "1 Adar II 5787"
+},
+{
+"title": "Rosh Chodesh Adar II",
+"date": "2027-03-10",
+"hdate": "1 Adar II 5787",
+"category": "roshchodesh"
+},
+{
+"title": "Psalms 1-9",
+"date": "2027-03-10",
+"hdate": "1 Adar II 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "Hilchot Shmita v'Terumah 1-4 / Hilchot Brachot v'Tefilah 6:1-4",
+"date": "2027-03-10",
+"hdate": "1 Adar II 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "1-4 / 6:1-6:4"
+},
+{
+"title": "Likkutei Amarim 34",
+"date": "2027-03-10",
+"hdate": "1 Adar II 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 34:4"
+},
+{
+"title": "2nd of Adar II",
+"date": "2027-03-11",
+"hdate": "2 Adar II 5787",
+"category": "hebdate",
+"title_orig": "2 Adar II 5787"
+},
+{
+"title": "Psalms 10-17",
+"date": "2027-03-11",
+"hdate": "2 Adar II 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "Hilchot Shmita v'Terumah 5-9 / Hilchot Brachot v'Tefilah 6:5-7",
+"date": "2027-03-11",
+"hdate": "2 Adar II 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "5-9 / 6:5-6:7"
+},
+{
+"title": "Likkutei Amarim 34",
+"date": "2027-03-11",
+"hdate": "2 Adar II 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 34:6"
+},
+{
+"title": "3rd of Adar II",
+"date": "2027-03-12",
+"hdate": "3 Adar II 5787",
+"category": "hebdate",
+"title_orig": "3 Adar II 5787"
+},
+{
+"title": "Psalms 18-22",
+"date": "2027-03-12",
+"hdate": "3 Adar II 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "Hilchot Shmita v'Terumah 10-14 / Hilchot Brachot v'Tefilah 6:8-7:E",
+"date": "2027-03-12",
+"hdate": "3 Adar II 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "10-14 / 6:8-7:E"
+},
+{
+"title": "Likkutei Amarim 34",
+"date": "2027-03-12",
+"hdate": "3 Adar II 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 34:8"
+},
+{
+"title": "4th of Adar II",
+"date": "2027-03-13",
+"hdate": "4 Adar II 5787",
+"category": "hebdate",
+"title_orig": "4 Adar II 5787"
+},
+{
+"title": "Parashat Pekudei",
+"date": "2027-03-13",
+"hdate": "4 Adar II 5787",
+"category": "parashat"
+},
+{
+"title": "Psalms 23-28",
+"date": "2027-03-13",
+"hdate": "4 Adar II 5787",
+"category": "dailyPsalms"
+},
+{
+"title": "Hilchot Shmita v'Terumah 15-18 / Hilchot Brachot v'Tefilah 14:1-8",
+"date": "2027-03-13",
+"hdate": "4 Adar II 5787",
+"category": "kitzurShulchanAruch",
+"title_orig": "15-18 / 14:1-14:8"
+},
+{
+"title": "Likkutei Amarim 35",
+"date": "2027-03-13",
+"hdate": "4 Adar II 5787",
+"category": "tanyaYomi",
+"title_orig": "Likkutei Amarim 35:1"
+}
+]
+}

@@ -1,0 +1,1215 @@
+{
+ "source": "Hebcal tanyaYomi (CC BY 4.0) vs chabad.org daily Tanya subtitles, 5786",
+ "hebcal_tanya": [
+  {
+   "date": "2026-01-15",
+   "title_orig": "Likkutei Amarim 16:7"
+  },
+  {
+   "date": "2026-01-16",
+   "title_orig": "Likkutei Amarim 17:1"
+  },
+  {
+   "date": "2026-01-17",
+   "title_orig": "Likkutei Amarim 17:5"
+  },
+  {
+   "date": "2026-01-18",
+   "title_orig": "Likkutei Amarim 18:1"
+  },
+  {
+   "date": "2026-01-19",
+   "title_orig": "Likkutei Amarim 18:9"
+  },
+  {
+   "date": "2026-01-20",
+   "title_orig": "Likkutei Amarim 19:1"
+  },
+  {
+   "date": "2026-01-21",
+   "title_orig": "Likkutei Amarim 19:7"
+  },
+  {
+   "date": "2026-01-22",
+   "title_orig": "Likkutei Amarim 19:10"
+  },
+  {
+   "date": "2026-01-23",
+   "title_orig": "Likkutei Amarim 20:1"
+  },
+  {
+   "date": "2026-01-24",
+   "title_orig": "Likkutei Amarim 20:5"
+  },
+  {
+   "date": "2026-01-25",
+   "title_orig": "Likkutei Amarim 21:1"
+  },
+  {
+   "date": "2026-01-26",
+   "title_orig": "Likkutei Amarim 21:6"
+  },
+  {
+   "date": "2026-01-27",
+   "title_orig": "Likkutei Amarim 22:1"
+  },
+  {
+   "date": "2026-01-28",
+   "title_orig": "Likkutei Amarim 22:6"
+  },
+  {
+   "date": "2026-01-29",
+   "title_orig": "Likkutei Amarim 23:1"
+  },
+  {
+   "date": "2026-01-30",
+   "title_orig": "Likkutei Amarim 23:8"
+  },
+  {
+   "date": "2026-01-31",
+   "title_orig": "Likkutei Amarim 23:12"
+  },
+  {
+   "date": "2026-02-01",
+   "title_orig": "Likkutei Amarim 24:1"
+  },
+  {
+   "date": "2026-02-02",
+   "title_orig": "Likkutei Amarim 24:8"
+  },
+  {
+   "date": "2026-02-03",
+   "title_orig": "Likkutei Amarim 24:12"
+  },
+  {
+   "date": "2026-02-04",
+   "title_orig": "Likkutei Amarim 25:1"
+  },
+  {
+   "date": "2026-02-05",
+   "title_orig": "Likkutei Amarim 25:6"
+  },
+  {
+   "date": "2026-02-06",
+   "title_orig": "Likkutei Amarim 25:11"
+  },
+  {
+   "date": "2026-02-07",
+   "title_orig": "Likkutei Amarim 26:1"
+  },
+  {
+   "date": "2026-02-08",
+   "title_orig": "Likkutei Amarim 26:5"
+  },
+  {
+   "date": "2026-02-09",
+   "title_orig": "Likkutei Amarim 26:7"
+  },
+  {
+   "date": "2026-02-10",
+   "title_orig": "Likkutei Amarim 27:1"
+  },
+  {
+   "date": "2026-02-11",
+   "title_orig": "Likkutei Amarim 27:6"
+  },
+  {
+   "date": "2026-02-12",
+   "title_orig": "Likkutei Amarim 27:11"
+  },
+  {
+   "date": "2026-02-13",
+   "title_orig": "Likkutei Amarim 28:1"
+  },
+  {
+   "date": "2026-02-14",
+   "title_orig": "Likkutei Amarim 28:5"
+  },
+  {
+   "date": "2026-02-15",
+   "title_orig": "Likkutei Amarim 29:1"
+  },
+  {
+   "date": "2026-02-16",
+   "title_orig": "Likkutei Amarim 29:9"
+  },
+  {
+   "date": "2026-02-17",
+   "title_orig": "Likkutei Amarim 29:15"
+  },
+  {
+   "date": "2026-02-18",
+   "title_orig": "Likkutei Amarim 29:18"
+  },
+  {
+   "date": "2026-02-19",
+   "title_orig": "Likkutei Amarim 29:21"
+  },
+  {
+   "date": "2026-02-20",
+   "title_orig": "Likkutei Amarim 30:1"
+  },
+  {
+   "date": "2026-02-21",
+   "title_orig": "Likkutei Amarim 30:8"
+  },
+  {
+   "date": "2026-02-22",
+   "title_orig": "Likkutei Amarim 31:1"
+  },
+  {
+   "date": "2026-02-23",
+   "title_orig": "Likkutei Amarim 31:9"
+  },
+  {
+   "date": "2026-02-24",
+   "title_orig": "Likkutei Amarim 31:11"
+  },
+  {
+   "date": "2026-02-25",
+   "title_orig": "Likkutei Amarim 31:17"
+  },
+  {
+   "date": "2026-02-26",
+   "title_orig": "Likkutei Amarim 32:1"
+  },
+  {
+   "date": "2026-02-27",
+   "title_orig": "Likkutei Amarim 32:4"
+  },
+  {
+   "date": "2026-02-28",
+   "title_orig": "Likkutei Amarim 33:1"
+  },
+  {
+   "date": "2026-03-01",
+   "title_orig": "Likkutei Amarim 33:6"
+  },
+  {
+   "date": "2026-03-02",
+   "title_orig": "Likkutei Amarim 33:9"
+  },
+  {
+   "date": "2026-03-03",
+   "title_orig": "Likkutei Amarim 34:1"
+  },
+  {
+   "date": "2026-03-04",
+   "title_orig": "Likkutei Amarim 34:6"
+  },
+  {
+   "date": "2026-03-05",
+   "title_orig": "Likkutei Amarim 35:1"
+  },
+  {
+   "date": "2026-03-06",
+   "title_orig": "Likkutei Amarim 35:4"
+  },
+  {
+   "date": "2026-03-07",
+   "title_orig": "Likkutei Amarim 35:5"
+  },
+  {
+   "date": "2026-03-08",
+   "title_orig": "Likkutei Amarim 35:8"
+  },
+  {
+   "date": "2026-03-09",
+   "title_orig": "Likkutei Amarim 35:11"
+  },
+  {
+   "date": "2026-03-10",
+   "title_orig": "Likkutei Amarim 36:1"
+  },
+  {
+   "date": "2026-03-11",
+   "title_orig": "Likkutei Amarim 36:9"
+  },
+  {
+   "date": "2026-03-12",
+   "title_orig": "Likkutei Amarim 37:1"
+  },
+  {
+   "date": "2026-03-13",
+   "title_orig": "Likkutei Amarim 37:9"
+  },
+  {
+   "date": "2026-03-14",
+   "title_orig": "Likkutei Amarim 37:12"
+  },
+  {
+   "date": "2026-03-15",
+   "title_orig": "Likkutei Amarim 37:17"
+  },
+  {
+   "date": "2026-03-16",
+   "title_orig": "Likkutei Amarim 37:19"
+  },
+  {
+   "date": "2026-03-17",
+   "title_orig": "Likkutei Amarim 37:22"
+  },
+  {
+   "date": "2026-03-18",
+   "title_orig": "Likkutei Amarim 37:26"
+  },
+  {
+   "date": "2026-03-19",
+   "title_orig": "Likkutei Amarim 37:28"
+  },
+  {
+   "date": "2026-03-20",
+   "title_orig": "Likkutei Amarim 38:1"
+  },
+  {
+   "date": "2026-03-21",
+   "title_orig": "Likkutei Amarim 38:4"
+  },
+  {
+   "date": "2026-03-22",
+   "title_orig": "Likkutei Amarim 38:6"
+  },
+  {
+   "date": "2026-03-23",
+   "title_orig": "Likkutei Amarim 38:10"
+  },
+  {
+   "date": "2026-03-24",
+   "title_orig": "Likkutei Amarim 38:14"
+  },
+  {
+   "date": "2026-03-25",
+   "title_orig": "Likkutei Amarim 39:1"
+  },
+  {
+   "date": "2026-03-26",
+   "title_orig": "Likkutei Amarim 39:6"
+  },
+  {
+   "date": "2026-03-27",
+   "title_orig": "Likkutei Amarim 39:10"
+  },
+  {
+   "date": "2026-03-28",
+   "title_orig": "Likkutei Amarim 39:15"
+  },
+  {
+   "date": "2026-03-29",
+   "title_orig": "Likkutei Amarim 39:17"
+  },
+  {
+   "date": "2026-03-30",
+   "title_orig": "Likkutei Amarim 39:19"
+  },
+  {
+   "date": "2026-03-31",
+   "title_orig": "Likkutei Amarim 40:1"
+  },
+  {
+   "date": "2026-04-01",
+   "title_orig": "Likkutei Amarim 40:5"
+  },
+  {
+   "date": "2026-04-02",
+   "title_orig": "Likkutei Amarim 40:7"
+  },
+  {
+   "date": "2026-04-03",
+   "title_orig": "Likkutei Amarim 40:14"
+  },
+  {
+   "date": "2026-04-04",
+   "title_orig": "Likkutei Amarim 41:1"
+  },
+  {
+   "date": "2026-04-05",
+   "title_orig": "Likkutei Amarim 41:5"
+  },
+  {
+   "date": "2026-04-06",
+   "title_orig": "Likkutei Amarim 41:11"
+  },
+  {
+   "date": "2026-04-07",
+   "title_orig": "Likkutei Amarim 41:16"
+  },
+  {
+   "date": "2026-04-08",
+   "title_orig": "Likkutei Amarim 41:20"
+  },
+  {
+   "date": "2026-04-09",
+   "title_orig": "Likkutei Amarim 41:22"
+  },
+  {
+   "date": "2026-04-10",
+   "title_orig": "Likkutei Amarim 41:25"
+  },
+  {
+   "date": "2026-04-11",
+   "title_orig": "Likkutei Amarim 42:1"
+  },
+  {
+   "date": "2026-04-12",
+   "title_orig": "Likkutei Amarim 42:5"
+  },
+  {
+   "date": "2026-04-13",
+   "title_orig": "Likkutei Amarim 42:10"
+  },
+  {
+   "date": "2026-04-14",
+   "title_orig": "Likkutei Amarim 42:14"
+  },
+  {
+   "date": "2026-04-15",
+   "title_orig": "Likkutei Amarim 42:16"
+  },
+  {
+   "date": "2026-04-16",
+   "title_orig": "Likkutei Amarim 43:1"
+  },
+  {
+   "date": "2026-04-17",
+   "title_orig": "Likkutei Amarim 43:6"
+  },
+  {
+   "date": "2026-04-18",
+   "title_orig": "Likkutei Amarim 43:9"
+  },
+  {
+   "date": "2026-04-19",
+   "title_orig": "Likkutei Amarim 44:1"
+  },
+  {
+   "date": "2026-04-20",
+   "title_orig": "Likkutei Amarim 44:6"
+  },
+  {
+   "date": "2026-04-21",
+   "title_orig": "Likkutei Amarim 44:9"
+  },
+  {
+   "date": "2026-04-22",
+   "title_orig": "Likkutei Amarim 44:13"
+  },
+  {
+   "date": "2026-04-23",
+   "title_orig": "Likkutei Amarim 44:17"
+  },
+  {
+   "date": "2026-04-24",
+   "title_orig": "Likkutei Amarim 45:1"
+  },
+  {
+   "date": "2026-04-25",
+   "title_orig": "Likkutei Amarim 45:3"
+  },
+  {
+   "date": "2026-04-26",
+   "title_orig": "Likkutei Amarim 46:1"
+  },
+  {
+   "date": "2026-04-27",
+   "title_orig": "Likkutei Amarim 46:4"
+  },
+  {
+   "date": "2026-04-28",
+   "title_orig": "Likkutei Amarim 46:8"
+  },
+  {
+   "date": "2026-04-29",
+   "title_orig": "Likkutei Amarim 46:11"
+  },
+  {
+   "date": "2026-04-30",
+   "title_orig": "Likkutei Amarim 47:1"
+  },
+  {
+   "date": "2026-05-01",
+   "title_orig": "Likkutei Amarim 48:1"
+  },
+  {
+   "date": "2026-05-02",
+   "title_orig": "Likkutei Amarim 48:3"
+  },
+  {
+   "date": "2026-05-03",
+   "title_orig": "Likkutei Amarim 48:7"
+  },
+  {
+   "date": "2026-05-04",
+   "title_orig": "Likkutei Amarim 48:10"
+  },
+  {
+   "date": "2026-05-05",
+   "title_orig": "Likkutei Amarim 49:1"
+  },
+  {
+   "date": "2026-05-06",
+   "title_orig": "Likkutei Amarim 49:6"
+  },
+  {
+   "date": "2026-05-07",
+   "title_orig": "Likkutei Amarim 49:12"
+  },
+  {
+   "date": "2026-05-08",
+   "title_orig": "Likkutei Amarim 50:1"
+  },
+  {
+   "date": "2026-05-09",
+   "title_orig": "Likkutei Amarim 50:6"
+  },
+  {
+   "date": "2026-05-10",
+   "title_orig": "Likkutei Amarim 51:1"
+  },
+  {
+   "date": "2026-05-11",
+   "title_orig": "Likkutei Amarim 51:4"
+  },
+  {
+   "date": "2026-05-12",
+   "title_orig": "Likkutei Amarim 51:5"
+  },
+  {
+   "date": "2026-05-13",
+   "title_orig": "Likkutei Amarim 52:1"
+  },
+  {
+   "date": "2026-05-14",
+   "title_orig": "Likkutei Amarim 52:5"
+  },
+  {
+   "date": "2026-05-15",
+   "title_orig": "Likkutei Amarim 52:7"
+  },
+  {
+   "date": "2026-05-16",
+   "title_orig": "Likkutei Amarim 52:9"
+  },
+  {
+   "date": "2026-05-17",
+   "title_orig": "Likkutei Amarim 53:1"
+  },
+  {
+   "date": "2026-05-18",
+   "title_orig": "Likkutei Amarim 53:3"
+  },
+  {
+   "date": "2026-05-19",
+   "title_orig": "Likkutei Amarim 53:6"
+  },
+  {
+   "date": "2026-05-20",
+   "title_orig": "Shaar HaYichud VehaEmunah, Chinukh Katan 1"
+  },
+  {
+   "date": "2026-05-21",
+   "title_orig": "Shaar HaYichud VehaEmunah, Chinukh Katan 10"
+  },
+  {
+   "date": "2026-05-22",
+   "title_orig": "Shaar HaYichud VehaEmunah, Chinukh Katan 12"
+  },
+  {
+   "date": "2026-05-23",
+   "title_orig": "Shaar HaYichud VehaEmunah 1:1"
+  },
+  {
+   "date": "2026-05-24",
+   "title_orig": "Shaar HaYichud VehaEmunah 1:6"
+  },
+  {
+   "date": "2026-05-25",
+   "title_orig": "Shaar HaYichud VehaEmunah 2:1"
+  },
+  {
+   "date": "2026-05-26",
+   "title_orig": "Shaar HaYichud VehaEmunah 3:1"
+  },
+  {
+   "date": "2026-05-27",
+   "title_orig": "Shaar HaYichud VehaEmunah 3:3"
+  },
+  {
+   "date": "2026-05-28",
+   "title_orig": "Shaar HaYichud VehaEmunah 4:1"
+  },
+  {
+   "date": "2026-05-29",
+   "title_orig": "Shaar HaYichud VehaEmunah 4:4"
+  },
+  {
+   "date": "2026-05-30",
+   "title_orig": "Shaar HaYichud VehaEmunah 4:8"
+  },
+  {
+   "date": "2026-05-31",
+   "title_orig": "Shaar HaYichud VehaEmunah 5:1"
+  },
+  {
+   "date": "2026-06-01",
+   "title_orig": "Shaar HaYichud VehaEmunah 6:1"
+  },
+  {
+   "date": "2026-06-02",
+   "title_orig": "Shaar HaYichud VehaEmunah 6:3"
+  },
+  {
+   "date": "2026-06-03",
+   "title_orig": "Shaar HaYichud VehaEmunah 6:6"
+  },
+  {
+   "date": "2026-06-04",
+   "title_orig": "Shaar HaYichud VehaEmunah 7:1"
+  },
+  {
+   "date": "2026-06-05",
+   "title_orig": "Shaar HaYichud VehaEmunah 7:4"
+  },
+  {
+   "date": "2026-06-06",
+   "title_orig": "Shaar HaYichud VehaEmunah 7:8"
+  },
+  {
+   "date": "2026-06-07",
+   "title_orig": "Shaar HaYichud VehaEmunah 7:10"
+  },
+  {
+   "date": "2026-06-08",
+   "title_orig": "Shaar HaYichud VehaEmunah 7:15"
+  },
+  {
+   "date": "2026-06-09",
+   "title_orig": "Shaar HaYichud VehaEmunah 7:19"
+  },
+  {
+   "date": "2026-06-10",
+   "title_orig": "Shaar HaYichud VehaEmunah 7:22"
+  },
+  {
+   "date": "2026-06-11",
+   "title_orig": "Shaar HaYichud VehaEmunah 8:1"
+  },
+  {
+   "date": "2026-06-12",
+   "title_orig": "Shaar HaYichud VehaEmunah 8:3"
+  },
+  {
+   "date": "2026-06-13",
+   "title_orig": "Shaar HaYichud VehaEmunah 9:1"
+  },
+  {
+   "date": "2026-06-14",
+   "title_orig": "Shaar HaYichud VehaEmunah 9:3"
+  },
+  {
+   "date": "2026-06-15",
+   "title_orig": "Shaar HaYichud VehaEmunah 9:6"
+  },
+  {
+   "date": "2026-06-16",
+   "title_orig": "Shaar HaYichud VehaEmunah 10:1"
+  },
+  {
+   "date": "2026-06-17",
+   "title_orig": "Shaar HaYichud VehaEmunah 10:4"
+  },
+  {
+   "date": "2026-06-18",
+   "title_orig": "Shaar HaYichud VehaEmunah 11:1"
+  },
+  {
+   "date": "2026-06-19",
+   "title_orig": "Shaar HaYichud VehaEmunah 11:6"
+  },
+  {
+   "date": "2026-06-20",
+   "title_orig": "Shaar HaYichud VehaEmunah 12:1"
+  },
+  {
+   "date": "2026-06-21",
+   "title_orig": "Shaar HaYichud VehaEmunah 12:5"
+  },
+  {
+   "date": "2026-06-22",
+   "title_orig": "Iggeret HaTeshuvah 1:1"
+  },
+  {
+   "date": "2026-06-23",
+   "title_orig": "Iggeret HaTeshuvah 1:7"
+  },
+  {
+   "date": "2026-06-24",
+   "title_orig": "Iggeret HaTeshuvah 2:1"
+  },
+  {
+   "date": "2026-06-25",
+   "title_orig": "Iggeret HaTeshuvah 3:1"
+  },
+  {
+   "date": "2026-06-26",
+   "title_orig": "Iggeret HaTeshuvah 3:4"
+  },
+  {
+   "date": "2026-06-27",
+   "title_orig": "Iggeret HaTeshuvah 3:8"
+  },
+  {
+   "date": "2026-06-28",
+   "title_orig": "Iggeret HaTeshuvah 4:1"
+  },
+  {
+   "date": "2026-06-29",
+   "title_orig": "Iggeret HaTeshuvah 4:4"
+  },
+  {
+   "date": "2026-06-30",
+   "title_orig": "Iggeret HaTeshuvah 4:9"
+  },
+  {
+   "date": "2026-07-01",
+   "title_orig": "Iggeret HaTeshuvah 4:16"
+  },
+  {
+   "date": "2026-07-02",
+   "title_orig": "Iggeret HaTeshuvah 5:1"
+  },
+  {
+   "date": "2026-07-03",
+   "title_orig": "Iggeret HaTeshuvah 6:1"
+  },
+  {
+   "date": "2026-07-04",
+   "title_orig": "Iggeret HaTeshuvah 6:7"
+  },
+  {
+   "date": "2026-07-05",
+   "title_orig": "Iggeret HaTeshuvah 7:1"
+  },
+  {
+   "date": "2026-07-06",
+   "title_orig": "Iggeret HaTeshuvah 7:8"
+  },
+  {
+   "date": "2026-07-07",
+   "title_orig": "Iggeret HaTeshuvah 7:11"
+  },
+  {
+   "date": "2026-07-08",
+   "title_orig": "Iggeret HaTeshuvah 8:1"
+  },
+  {
+   "date": "2026-07-09",
+   "title_orig": "Iggeret HaTeshuvah 8:4"
+  },
+  {
+   "date": "2026-07-10",
+   "title_orig": "Iggeret HaTeshuvah 9:1"
+  },
+  {
+   "date": "2026-07-11",
+   "title_orig": "Iggeret HaTeshuvah 10:1"
+  },
+  {
+   "date": "2026-07-12",
+   "title_orig": "Iggeret HaTeshuvah 10:5"
+  },
+  {
+   "date": "2026-07-13",
+   "title_orig": "Iggeret HaTeshuvah 11:1"
+  },
+  {
+   "date": "2026-07-14",
+   "title_orig": "Iggeret HaTeshuvah 11:6"
+  },
+  {
+   "date": "2026-07-15",
+   "title_orig": "Iggeret HaTeshuvah 11:12"
+  },
+  {
+   "date": "2026-07-16",
+   "title_orig": "Iggeret HaTeshuvah 12:1"
+  },
+  {
+   "date": "2026-07-17",
+   "title_orig": "Iggeret HaKodesh 1:1"
+  },
+  {
+   "date": "2026-07-18",
+   "title_orig": "Iggeret HaKodesh 1:6"
+  },
+  {
+   "date": "2026-07-19",
+   "title_orig": "Iggeret HaKodesh 1:9"
+  },
+  {
+   "date": "2026-07-20",
+   "title_orig": "Iggeret HaKodesh 2:1"
+  },
+  {
+   "date": "2026-07-21",
+   "title_orig": "Iggeret HaKodesh 3:1"
+  },
+  {
+   "date": "2026-07-22",
+   "title_orig": "Iggeret HaKodesh 3:9"
+  },
+  {
+   "date": "2026-07-23",
+   "title_orig": "Iggeret HaKodesh 4:1"
+  },
+  {
+   "date": "2026-07-24",
+   "title_orig": "Iggeret HaKodesh 4:5"
+  },
+  {
+   "date": "2026-07-25",
+   "title_orig": "Iggeret HaKodesh 4:10"
+  },
+  {
+   "date": "2026-07-26",
+   "title_orig": "Iggeret HaKodesh 4:13"
+  },
+  {
+   "date": "2026-07-27",
+   "title_orig": "Iggeret HaKodesh 5:1"
+  },
+  {
+   "date": "2026-07-28",
+   "title_orig": "Iggeret HaKodesh 5:6"
+  },
+  {
+   "date": "2026-07-29",
+   "title_orig": "Iggeret HaKodesh 5:7"
+  },
+  {
+   "date": "2026-07-30",
+   "title_orig": "Iggeret HaKodesh 5:10"
+  },
+  {
+   "date": "2026-07-31",
+   "title_orig": "Iggeret HaKodesh 5:15"
+  },
+  {
+   "date": "2026-08-01",
+   "title_orig": "Iggeret HaKodesh 5:20"
+  },
+  {
+   "date": "2026-08-02",
+   "title_orig": "Iggeret HaKodesh 6:1"
+  },
+  {
+   "date": "2026-08-03",
+   "title_orig": "Iggeret HaKodesh 6:9"
+  },
+  {
+   "date": "2026-08-04",
+   "title_orig": "Iggeret HaKodesh 7:1"
+  },
+  {
+   "date": "2026-08-05",
+   "title_orig": "Iggeret HaKodesh 7:6"
+  },
+  {
+   "date": "2026-08-06",
+   "title_orig": "Iggeret HaKodesh 7:9"
+  },
+  {
+   "date": "2026-08-07",
+   "title_orig": "Iggeret HaKodesh 7:12"
+  },
+  {
+   "date": "2026-08-08",
+   "title_orig": "Iggeret HaKodesh 8:1"
+  },
+  {
+   "date": "2026-08-09",
+   "title_orig": "Iggeret HaKodesh 8:4"
+  },
+  {
+   "date": "2026-08-10",
+   "title_orig": "Iggeret HaKodesh 8:6"
+  },
+  {
+   "date": "2026-08-11",
+   "title_orig": "Iggeret HaKodesh 8:8"
+  },
+  {
+   "date": "2026-08-12",
+   "title_orig": "Iggeret HaKodesh 9:1"
+  },
+  {
+   "date": "2026-08-13",
+   "title_orig": "Iggeret HaKodesh 9:3"
+  },
+  {
+   "date": "2026-08-14",
+   "title_orig": "Iggeret HaKodesh 10:1"
+  },
+  {
+   "date": "2026-08-15",
+   "title_orig": "Iggeret HaKodesh 10:5"
+  },
+  {
+   "date": "2026-08-16",
+   "title_orig": "Iggeret HaKodesh 10:8"
+  },
+  {
+   "date": "2026-08-17",
+   "title_orig": "Iggeret HaKodesh 10:9"
+  },
+  {
+   "date": "2026-08-18",
+   "title_orig": "Iggeret HaKodesh 10:13"
+  },
+  {
+   "date": "2026-08-19",
+   "title_orig": "Iggeret HaKodesh 11:1"
+  },
+  {
+   "date": "2026-08-20",
+   "title_orig": "Iggeret HaKodesh 11:4"
+  },
+  {
+   "date": "2026-08-21",
+   "title_orig": "Iggeret HaKodesh 12:1"
+  },
+  {
+   "date": "2026-08-22",
+   "title_orig": "Iggeret HaKodesh 12:6"
+  },
+  {
+   "date": "2026-08-23",
+   "title_orig": "Iggeret HaKodesh 12:13"
+  },
+  {
+   "date": "2026-08-24",
+   "title_orig": "Iggeret HaKodesh 12:16"
+  },
+  {
+   "date": "2026-08-25",
+   "title_orig": "Iggeret HaKodesh 13:1"
+  },
+  {
+   "date": "2026-08-26",
+   "title_orig": "Iggeret HaKodesh 13:6"
+  },
+  {
+   "date": "2026-08-27",
+   "title_orig": "Iggeret HaKodesh 13:10"
+  },
+  {
+   "date": "2026-08-28",
+   "title_orig": "Iggeret HaKodesh 14:1"
+  },
+  {
+   "date": "2026-08-29",
+   "title_orig": "Iggeret HaKodesh 14:8"
+  },
+  {
+   "date": "2026-08-30",
+   "title_orig": "Iggeret HaKodesh 15:1"
+  },
+  {
+   "date": "2026-08-31",
+   "title_orig": "Iggeret HaKodesh 15:4"
+  },
+  {
+   "date": "2026-09-01",
+   "title_orig": "Iggeret HaKodesh 15:9"
+  },
+  {
+   "date": "2026-09-02",
+   "title_orig": "Iggeret HaKodesh 15:21"
+  },
+  {
+   "date": "2026-09-03",
+   "title_orig": "Iggeret HaKodesh 15:30"
+  },
+  {
+   "date": "2026-09-04",
+   "title_orig": "Iggeret HaKodesh 16:1"
+  },
+  {
+   "date": "2026-09-05",
+   "title_orig": "Iggeret HaKodesh 16:5"
+  },
+  {
+   "date": "2026-09-06",
+   "title_orig": "Iggeret HaKodesh 17:1"
+  },
+  {
+   "date": "2026-09-07",
+   "title_orig": "Iggeret HaKodesh 17:7"
+  },
+  {
+   "date": "2026-09-08",
+   "title_orig": "Iggeret HaKodesh 17:10"
+  },
+  {
+   "date": "2026-09-09",
+   "title_orig": "Iggeret HaKodesh 18:1"
+  },
+  {
+   "date": "2026-09-10",
+   "title_orig": "Iggeret HaKodesh 18:5"
+  },
+  {
+   "date": "2026-09-11",
+   "title_orig": "Iggeret HaKodesh 19:1"
+  },
+  {
+   "date": "2026-09-12",
+   "title_orig": "Iggeret HaKodesh 19:4"
+  },
+  {
+   "date": "2026-09-13",
+   "title_orig": "Iggeret HaKodesh 19:11"
+  },
+  {
+   "date": "2026-09-14",
+   "title_orig": "Iggeret HaKodesh 19:16"
+  }
+ ],
+ "chabad_expected": {
+  "2026-01-19": "Likutei Amarim, end of Chapter 18",
+  "2026-01-20": "Likutei Amarim, beginning of Chapter 19",
+  "2026-01-21": "Likutei Amarim, middle of Chapter 19",
+  "2026-01-22": "Likutei Amarim, end of Chapter 19",
+  "2026-01-23": "Likutei Amarim, beginning of Chapter 20",
+  "2026-01-24": "Likutei Amarim, end of Chapter 20",
+  "2026-01-25": "Likutei Amarim, beginning of Chapter 21",
+  "2026-01-26": "Likutei Amarim, end of Chapter 21",
+  "2026-01-27": "Likutei Amarim, beginning of Chapter 22",
+  "2026-01-28": "Likutei Amarim, end of Chapter 22",
+  "2026-01-29": "Likutei Amarim, beginning of Chapter 23",
+  "2026-01-30": "Likutei Amarim, middle of Chapter 23",
+  "2026-01-31": "Likutei Amarim, end of Chapter 23",
+  "2026-02-01": "Likutei Amarim, beginning of Chapter 24",
+  "2026-02-02": "Likutei Amarim, middle of Chapter 24",
+  "2026-02-03": "Likutei Amarim, end of Chapter 24",
+  "2026-02-04": "Likutei Amarim, beginning of Chapter 25",
+  "2026-02-05": "Likutei Amarim, middle of Chapter 25",
+  "2026-02-06": "Likutei Amarim, end of Chapter 25",
+  "2026-02-07": "Likutei Amarim, beginning of Chapter 26",
+  "2026-02-08": "Likutei Amarim, middle of Chapter 26",
+  "2026-02-09": "Likutei Amarim, end of Chapter 26",
+  "2026-02-10": "Likutei Amarim, beginning of Chapter 27",
+  "2026-02-11": "Likutei Amarim, middle of Chapter 27",
+  "2026-02-12": "Likutei Amarim, end of Chapter 27",
+  "2026-02-13": "Likutei Amarim, beginning of Chapter 28",
+  "2026-02-14": "Likutei Amarim, end of Chapter 28",
+  "2026-02-15": "Likutei Amarim, beginning of Chapter 29",
+  "2026-02-16": "Likutei Amarim, middle of Chapter 29",
+  "2026-02-17": "Likutei Amarim, middle of Chapter 29",
+  "2026-02-18": "Likutei Amarim, middle of Chapter 29",
+  "2026-02-19": "Likutei Amarim, end of Chapter 29",
+  "2026-02-20": "Likutei Amarim, beginning of Chapter 30",
+  "2026-02-21": "Likutei Amarim, end of Chapter 30",
+  "2026-02-22": "Likutei Amarim, beginning of Chapter 31",
+  "2026-02-23": "Likutei Amarim, middle of Chapter 31",
+  "2026-02-24": "Likutei Amarim, middle of Chapter 31",
+  "2026-02-25": "Likutei Amarim, end of Chapter 31",
+  "2026-02-26": "Likutei Amarim, beginning of Chapter 32",
+  "2026-02-27": "Likutei Amarim, end of Chapter 32",
+  "2026-02-28": "Likutei Amarim, beginning of Chapter 33",
+  "2026-03-01": "Likutei Amarim, middle of Chapter 33",
+  "2026-03-02": "Likutei Amarim, end of Chapter 33",
+  "2026-03-03": "Likutei Amarim, beginning of Chapter 34",
+  "2026-03-04": "Likutei Amarim, end of Chapter 34",
+  "2026-03-05": "Likutei Amarim, beginning of Chapter 35",
+  "2026-03-06": "Likutei Amarim, middle of Chapter 35",
+  "2026-03-07": "Likutei Amarim, middle of Chapter 35",
+  "2026-03-08": "Likutei Amarim, middle of Chapter 35",
+  "2026-03-09": "Likutei Amarim, end of Chapter 35",
+  "2026-03-10": "Likutei Amarim, beginning of Chapter 36",
+  "2026-03-11": "Likutei Amarim, end of Chapter 36",
+  "2026-03-12": "Likutei Amarim, beginning of Chapter 37",
+  "2026-03-13": "Likutei Amarim, middle of Chapter 37",
+  "2026-03-14": "Likutei Amarim, middle of Chapter 37",
+  "2026-03-15": "Likutei Amarim, middle of Chapter 37",
+  "2026-03-16": "Likutei Amarim, middle of Chapter 37",
+  "2026-03-17": "Likutei Amarim, middle of Chapter 37",
+  "2026-03-18": "Likutei Amarim, middle of Chapter 37",
+  "2026-03-19": "Likutei Amarim, end of Chapter 37",
+  "2026-03-20": "Likutei Amarim, beginning of Chapter 38",
+  "2026-03-21": "Likutei Amarim, middle of Chapter 38",
+  "2026-03-22": "Likutei Amarim, middle of Chapter 38",
+  "2026-03-23": "Likutei Amarim, middle of Chapter 38",
+  "2026-03-24": "Likutei Amarim, end of Chapter 38",
+  "2026-03-25": "Likutei Amarim, beginning of Chapter 39",
+  "2026-03-26": "Likutei Amarim, middle of Chapter 39",
+  "2026-03-27": "Likutei Amarim, middle of Chapter 39",
+  "2026-03-28": "Likutei Amarim, middle of Chapter 39",
+  "2026-03-29": "Likutei Amarim, middle of Chapter 39",
+  "2026-03-30": "Likutei Amarim, end of Chapter 39",
+  "2026-03-31": "Likutei Amarim, beginning of Chapter 40",
+  "2026-04-01": "Likutei Amarim, middle of Chapter 40",
+  "2026-04-02": "Likutei Amarim, middle of Chapter 40",
+  "2026-04-03": "Likutei Amarim, end of Chapter 40",
+  "2026-04-04": "Likutei Amarim, beginning of Chapter 41",
+  "2026-04-05": "Likutei Amarim, middle of Chapter 41",
+  "2026-04-06": "Likutei Amarim, middle of Chapter 41",
+  "2026-04-07": "Likutei Amarim, middle of Chapter 41",
+  "2026-04-08": "Likutei Amarim, middle of Chapter 41",
+  "2026-04-09": "Likutei Amarim, middle of Chapter 41",
+  "2026-04-10": "Likutei Amarim, end of Chapter 41",
+  "2026-04-11": "Likutei Amarim, beginning of Chapter 42",
+  "2026-04-12": "Likutei Amarim, middle of Chapter 42",
+  "2026-04-13": "Likutei Amarim, middle of Chapter 42",
+  "2026-04-14": "Likutei Amarim, middle of Chapter 42",
+  "2026-04-15": "Likutei Amarim, end of Chapter 42",
+  "2026-04-16": "Likutei Amarim, beginning of Chapter 43",
+  "2026-04-17": "Likutei Amarim, middle of Chapter 43",
+  "2026-04-18": "Likutei Amarim, end of Chapter 43",
+  "2026-04-19": "Likutei Amarim, beginning of Chapter 44",
+  "2026-04-20": "Likutei Amarim, middle of Chapter 44",
+  "2026-04-21": "Likutei Amarim, middle of Chapter 44",
+  "2026-04-22": "Likutei Amarim, middle of Chapter 44",
+  "2026-04-23": "Likutei Amarim, end of Chapter 44",
+  "2026-04-24": "Likutei Amarim, beginning of Chapter 45",
+  "2026-04-25": "Likutei Amarim, end of Chapter 45",
+  "2026-04-26": "Likutei Amarim, beginning of Chapter 46",
+  "2026-04-27": "Likutei Amarim, middle of Chapter 46",
+  "2026-04-28": "Likutei Amarim, middle of Chapter 46",
+  "2026-04-29": "Likutei Amarim, end of Chapter 46",
+  "2026-04-30": "Likutei Amarim, Chapter 47",
+  "2026-05-01": "Likutei Amarim, beginning of Chapter 48",
+  "2026-05-02": "Likutei Amarim, middle of Chapter 48",
+  "2026-05-03": "Likutei Amarim, middle of Chapter 48",
+  "2026-05-04": "Likutei Amarim, end of Chapter 48",
+  "2026-05-05": "Likutei Amarim, beginning of Chapter 49",
+  "2026-05-06": "Likutei Amarim, middle of Chapter 49",
+  "2026-05-07": "Likutei Amarim, end of Chapter 49",
+  "2026-05-08": "Likutei Amarim, beginning of Chapter 50",
+  "2026-05-09": "Likutei Amarim, end of Chapter 50",
+  "2026-05-10": "Likutei Amarim, beginning of Chapter 51",
+  "2026-05-11": "Likutei Amarim, middle of Chapter 51",
+  "2026-05-12": "Likutei Amarim, end of Chapter 51",
+  "2026-05-13": "Likutei Amarim, beginning of Chapter 52",
+  "2026-05-14": "Likutei Amarim, middle of Chapter 52",
+  "2026-05-15": "Likutei Amarim, middle of Chapter 52",
+  "2026-05-16": "Likutei Amarim, end of Chapter 52",
+  "2026-05-17": "Likutei Amarim, beginning of Chapter 53",
+  "2026-05-18": "Likutei Amarim, middle of Chapter 53",
+  "2026-05-19": "Likutei Amarim, end of Chapter 53",
+  "2026-05-20": "Shaar Hayichud Vehaemunah, beginning of Introduction",
+  "2026-05-21": "Shaar Hayichud Vehaemunah, middle of Introduction",
+  "2026-05-22": "Shaar Hayichud Vehaemunah, end of Introduction",
+  "2026-05-23": "Shaar Hayichud Vehaemunah, beginning of Chapter 1",
+  "2026-05-24": "Shaar Hayichud Vehaemunah, end of Chapter 1",
+  "2026-05-25": "Shaar Hayichud Vehaemunah, Chapter 2",
+  "2026-05-26": "Shaar Hayichud Vehaemunah, beginning of Chapter 3",
+  "2026-05-27": "Shaar Hayichud Vehaemunah, end of Chapter 3",
+  "2026-05-28": "Shaar Hayichud Vehaemunah, beginning of Chapter 4",
+  "2026-05-29": "Shaar Hayichud Vehaemunah, middle of Chapter 4",
+  "2026-05-30": "Shaar Hayichud Vehaemunah, end of Chapter 4",
+  "2026-05-31": "Shaar Hayichud Vehaemunah, Chapter 5",
+  "2026-06-01": "Shaar Hayichud Vehaemunah, beginning of Chapter 6",
+  "2026-06-02": "Shaar Hayichud Vehaemunah, middle of Chapter 6",
+  "2026-06-03": "Shaar Hayichud Vehaemunah, end of Chapter 6",
+  "2026-06-04": "Shaar Hayichud Vehaemunah, beginning of Chapter 7",
+  "2026-06-05": "Shaar Hayichud Vehaemunah, middle of Chapter 7",
+  "2026-06-06": "Shaar Hayichud Vehaemunah, middle of Chapter 7",
+  "2026-06-07": "Shaar Hayichud Vehaemunah, middle of Chapter 7",
+  "2026-06-08": "Shaar Hayichud Vehaemunah, middle of Chapter 7",
+  "2026-06-09": "Shaar Hayichud Vehaemunah, middle of Chapter 7",
+  "2026-06-10": "Shaar Hayichud Vehaemunah, end of Chapter 7",
+  "2026-06-11": "Shaar Hayichud Vehaemunah, beginning of Chapter 8",
+  "2026-06-12": "Shaar Hayichud Vehaemunah, end of Chapter 8",
+  "2026-06-13": "Shaar Hayichud Vehaemunah, beginning of Chapter 9",
+  "2026-06-14": "Shaar Hayichud Vehaemunah, middle of Chapter 9",
+  "2026-06-15": "Shaar Hayichud Vehaemunah, end of Chapter 9",
+  "2026-06-16": "Shaar Hayichud Vehaemunah, beginning of Chapter 10",
+  "2026-06-17": "Shaar Hayichud Vehaemunah, end of Chapter 10",
+  "2026-06-18": "Shaar Hayichud Vehaemunah, beginning of Chapter 11",
+  "2026-06-19": "Shaar Hayichud Vehaemunah, end of Chapter 11",
+  "2026-06-20": "Shaar Hayichud Vehaemunah, beginning of Chapter 12",
+  "2026-06-21": "Shaar Hayichud Vehaemunah, end of Chapter 12",
+  "2026-06-22": "Igeret HaTeshuva, beginning of Chapter 1",
+  "2026-06-23": "Igeret HaTeshuva, end of Chapter 1",
+  "2026-06-24": "Igeret HaTeshuva, Chapter 2",
+  "2026-06-25": "Igeret HaTeshuva, beginning of Chapter 3",
+  "2026-06-26": "Igeret HaTeshuva, middle of Chapter 3",
+  "2026-06-27": "Igeret HaTeshuva, end of Chapter 3",
+  "2026-06-28": "Igeret HaTeshuva, beginning of Chapter 4",
+  "2026-06-29": "Igeret HaTeshuva, middle of Chapter 4",
+  "2026-06-30": "Igeret HaTeshuva, middle of Chapter 4",
+  "2026-07-01": "Igeret HaTeshuva, end of Chapter 4",
+  "2026-07-02": "Igeret HaTeshuva, Chapter 5",
+  "2026-07-03": "Igeret HaTeshuva, beginning of Chapter 6",
+  "2026-07-04": "Igeret HaTeshuva, end of Chapter 6",
+  "2026-07-05": "Igeret HaTeshuva, beginning of Chapter 7",
+  "2026-07-06": "Igeret HaTeshuva, middle of Chapter 7",
+  "2026-07-07": "Igeret HaTeshuva, end of Chapter 7",
+  "2026-07-08": "Igeret HaTeshuva, beginning of Chapter 8",
+  "2026-07-09": "Igeret HaTeshuva, end of Chapter 8",
+  "2026-07-10": "Igeret HaTeshuva, Chapter 9",
+  "2026-07-11": "Igeret HaTeshuva, beginning of Chapter 10",
+  "2026-07-12": "Igeret HaTeshuva, end of Chapter 10",
+  "2026-07-13": "Igeret HaTeshuva, beginning of Chapter 11",
+  "2026-07-14": "Igeret HaTeshuva, middle of Chapter 11",
+  "2026-07-15": "Igeret HaTeshuva, end of Chapter 11",
+  "2026-07-16": "Igeret HaTeshuva, Chapter 12",
+  "2026-07-17": "Iggeret HaKodesh, beginning of Epistle 1",
+  "2026-07-18": "Iggeret HaKodesh, middle of Epistle 1",
+  "2026-07-19": "Iggeret HaKodesh, end of Epistle 1",
+  "2026-07-20": "Iggeret HaKodesh, Epistle 2",
+  "2026-07-21": "Iggeret HaKodesh, beginning of Epistle 3",
+  "2026-07-22": "Iggeret HaKodesh, end of Epistle 3",
+  "2026-07-23": "Iggeret HaKodesh, beginning of Epistle 4",
+  "2026-07-24": "Iggeret HaKodesh, middle of Epistle 4",
+  "2026-07-25": "Iggeret HaKodesh, middle of Epistle 4",
+  "2026-07-26": "Iggeret HaKodesh, end of Epistle 4",
+  "2026-07-27": "Iggeret HaKodesh, beginning of Epistle 5",
+  "2026-07-28": "Iggeret HaKodesh, middle of Epistle 5",
+  "2026-07-29": "Iggeret HaKodesh, middle of Epistle 5",
+  "2026-07-30": "Iggeret HaKodesh, middle of Epistle 5",
+  "2026-07-31": "Iggeret HaKodesh, middle of Epistle 5",
+  "2026-08-01": "Iggeret HaKodesh, end of Epistle 5",
+  "2026-08-02": "Iggeret HaKodesh, beginning of Epistle 6",
+  "2026-08-03": "Iggeret HaKodesh, end of Epistle 6",
+  "2026-08-04": "Iggeret HaKodesh, beginning of Epistle 7",
+  "2026-08-05": "Iggeret HaKodesh, middle of Epistle 7",
+  "2026-08-06": "Iggeret HaKodesh, middle of Epistle 7",
+  "2026-08-07": "Iggeret HaKodesh, end of Epistle 7",
+  "2026-08-08": "Iggeret HaKodesh, beginning of Epistle 8",
+  "2026-08-09": "Iggeret HaKodesh, middle of Epistle 8",
+  "2026-08-10": "Iggeret HaKodesh, middle of Epistle 8",
+  "2026-08-11": "Iggeret HaKodesh, end of Epistle 8",
+  "2026-08-12": "Iggeret HaKodesh, beginning of Epistle 9",
+  "2026-08-13": "Iggeret HaKodesh, end of Epistle 9",
+  "2026-08-14": "Iggeret HaKodesh, beginning of Epistle 10",
+  "2026-08-15": "Iggeret HaKodesh, middle of Epistle 10",
+  "2026-08-16": "Iggeret HaKodesh, middle of Epistle 10",
+  "2026-08-17": "Iggeret HaKodesh, middle of Epistle 10",
+  "2026-08-18": "Iggeret HaKodesh, end of Epistle 10",
+  "2026-08-19": "Iggeret HaKodesh, beginning of Epistle 11",
+  "2026-08-20": "Iggeret HaKodesh, end of Epistle 11",
+  "2026-08-21": "Iggeret HaKodesh, beginning of Epistle 12",
+  "2026-08-22": "Iggeret HaKodesh, middle of Epistle 12",
+  "2026-08-23": "Iggeret HaKodesh, middle of Epistle 12",
+  "2026-08-24": "Iggeret HaKodesh, end of Epistle 12",
+  "2026-08-25": "Iggeret HaKodesh, beginning of Epistle 13",
+  "2026-08-26": "Iggeret HaKodesh, middle of Epistle 13",
+  "2026-08-27": "Iggeret HaKodesh, end of Epistle 13",
+  "2026-08-28": "Iggeret HaKodesh, beginning of Epistle 14",
+  "2026-08-29": "Iggeret HaKodesh, end of Epistle 14",
+  "2026-08-30": "Iggeret HaKodesh, beginning of Epistle 15",
+  "2026-08-31": "Iggeret HaKodesh, middle of Epistle 15",
+  "2026-09-01": "Iggeret HaKodesh, middle of Epistle 15",
+  "2026-09-02": "Iggeret HaKodesh, middle of Epistle 15",
+  "2026-09-03": "Iggeret HaKodesh, end of Epistle 15",
+  "2026-09-04": "Iggeret HaKodesh, beginning of Epistle 16",
+  "2026-09-05": "Iggeret HaKodesh, end of Epistle 16",
+  "2026-09-06": "Iggeret HaKodesh, beginning of Epistle 17",
+  "2026-09-07": "Iggeret HaKodesh, middle of Epistle 17",
+  "2026-09-08": "Iggeret HaKodesh, end of Epistle 17",
+  "2026-09-09": "Iggeret HaKodesh, beginning of Epistle 18",
+  "2026-09-10": "Iggeret HaKodesh, end of Epistle 18",
+  "2026-09-11": "Iggeret HaKodesh, beginning of Epistle 19"
+ }
+}

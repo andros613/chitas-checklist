@@ -1,0 +1,21 @@
+[project]
+name = "chitas-checklist"
+version = "0.2.0"
+description = "Printable monthly Chitas (+ Rambam, Kitzur Shulchan Aruch Yomi) checklists"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7",
+    "pyluach>=2.2",
+    "requests>=2.31",
+    "weasyprint>=62",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 110

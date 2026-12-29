@@ -4,62 +4,45 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this project does
 
-Generates a monthly Chitas (daily Torah study) checklist as a printable PDF. The checklist includes Chumash-Rashi (by aliyah number), Tehillim (by Hebrew date), and Tanya sections for each day of a Hebrew calendar month.
+Generates a monthly Chitas (daily Torah study) checklist as a printable one-page A4 PDF, one row per day of a
+Hebrew month: Chumash-Rashi (parsha + aliyah = day of week), Tehillim (monthly cycle by Hebrew date), Tanya
+(Chabad daily schedule), a Rambam checkbox, and Kitzur Shulchan Aruch Yomi. A small Astro site in `web/`
+lists the PDFs (deployed to GitHub Pages on push to `web/**`).
 
 ## Pipeline
 
-The full pipeline for producing a monthly PDF:
-
-1. **Parse calendar HTML** — scrape a monthly calendar page from chabad.org into JSONL:
-   ```bash
-   python src/parse_chabad_month.py data/2026_03_mar.htm -o data/5786_12_adar.jsonl
-   ```
-
-2. **Add Tanya sections** — fetch daily Tanya sections from chabad.org and enrich the JSONL:
-   ```bash
-   python src/add_tanya.py data/5786_12_adar.jsonl -o data/5786_12_adar.jsonl.with_tanya.final
-   ```
-   Use `--delay` to control request rate (default 1.0s). Already-fetched entries are skipped (idempotent).
-
-3. **Generate HTML** — convert enriched JSONL to an HTML checklist:
-   ```bash
-   python src/jsonl2html.py data/5786_12_adar.jsonl.with_tanya.final --title 'Chitas Checklist Adar 5786' > data/5786_12_adar.html
-   ```
-   Use `--short-month` for 29-day Hebrew months (combines Tehillim 140-150 on day 29).
-
-4. **Render PDF** — convert HTML to A4 PDF using weasyprint:
-   ```bash
-   python src/html2pdf.py data/5786_12_adar.html
-   ```
-
-The `run.sh` script demonstrates the last two steps for a completed month.
-
-## Data files
-
-- `data/*.htm` — raw monthly calendar HTML pages downloaded from chabad.org
-- `data/*.jsonl` — parsed calendar data (one JSON object per day)
-- `data/*.jsonl.with_tanya.final` — enriched JSONL with Tanya sections added
-- `data/*.html` — generated HTML checklist
-- `data/*.pdf` — final printable output
-
-The `data/` directory is gitignored. `data/delme/` is a scratch area for intermediate work.
-
-## JSONL schema
-
-Each line in a JSONL file is a JSON object:
-```json
-{
-  "en_date": "3/1/2026",
-  "he_date": "1 Adar",
-  "day_of_week": "Sunday",
-  "parsha": "Pekudei",
-  "special_events": ["Rosh Chodesh"],
-  "tanya": "Likutei Amarim, beginning of Chapter 19"
-}
+One command per month (uv-managed project, Python ≥ 3.11):
+```bash
+uv run src/make_month.py 5787 tevet shevat adar_i            # data/<y>_<nn>_<slug>.{jsonl,html,pdf}
+uv run src/make_month.py 5787 adar_ii nissan --publish        # also copy PDFs to web/public/pdfs/
+make test                                                     # pytest
 ```
+Month slugs: tishrei cheshvan kislev tevet shevat adar | adar_i adar_ii (leap years) nissan iyar sivan tammuz
+av elul. File numbers count from Tishrei = 01 and are leap-aware (5787: adar_i = 06, nissan = 08).
 
-`parsha` is set on Shabbat and backfilled to all weekdays in the same week. `tanya` is added by `add_tanya.py`.
+1. `make_month.py`: computes the month's Gregorian dates locally (pyluach) and makes **one** Hebcal REST
+   request (`/hebcal?...&dtn=on&dksa=on&dps=on&s=on&i=off`) for the padded range, cached in
+   `data/hebcal/<start>_<end>.json` (`--refresh` to refetch).
+2. `chitas_data.py` (pure, tested): builds rows. Cross-checks Hebcal's Hebrew dates against pyluach and the
+   Tehillim against Hebcal `dailyPsalms`; raises on any missing or inconsistent data.
+3. `jsonl2html.py`: renders the HTML; all print CSS lives here. Row height = `TABLE_BODY_MM / rows`.
+4. `html2pdf.py`: WeasyPrint → PDF; raises unless exactly 1 page. On macOS it sets
+   `DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib` itself (Homebrew pango).
 
-## Dependencies
+## Schedule rules (see tests/test_chitas_data.py)
 
-Python 3 with: `beautifulsoup4`, `requests`, `weasyprint`
+- Chumash: Sun–Shabbat learns that Shabbat's parsha; a Yom Tov Shabbat with no parsha borrows the following
+  Shabbat's. Tishrei (Vezot Habracha) is not implemented and raises.
+- Tanya: Hebcal gives only each day's start (`Likkutei Amarim 19:7`); beginning/middle/end is derived from
+  today's and tomorrow's starts. This matches chabad.org for all 236 days of 5786 we scraped (fixture).
+  Kuntres Acharon is not mapped yet (raises): verify chabad.org wording before adding it.
+- KSA Yomi (kitzuryomi.org calendar, via Hebcal): on fasts and holidays it jumps to the relevant laws (e.g.
+  10 Tevet → 121:1–5). 30 Adar I has no reading (shown as "—").
+- Tehillim: day 29 of a 29-day month = 140-150 (automatic).
+- Special column: Hebcal holidays / Rosh Chodesh / Shabbat Mevarchim plus `CHABAD_DATES` in chitas_data.py.
+
+## Data
+
+`data/` is gitignored (generated JSONL/HTML/PDF, Hebcal cache, old 5786 chabad.org scrapes). Hebcal content
+is CC BY 4.0 (credited in the PDF footer). `tests/fixtures/` holds small Hebcal snapshots and the 5786
+chabad.org Tanya strings used for validation.

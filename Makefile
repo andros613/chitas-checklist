@@ -1,40 +1,20 @@
-y  := 5786
-m  := 12_elul
-mc := Elul
-n  := $(y)_$(m)
+# Build monthly Chitas checklist PDFs from one Hebcal snapshot per month.
+#   make                      # default months below
+#   make YEAR=5787 MONTHS="adar_ii nissan"
+#   make publish              # also copy PDFs to web/public/pdfs/
+YEAR   ?= 5787
+MONTHS ?= tevet shevat adar_i
 
-JSONL_RAW   := data/$(n).jsonl.raw
-JSONL       := data/$(n).jsonl
-HTML        := data/$(n).html
-PDF         := data/$(n).pdf
-TANYA_DONE  := data/.$(n).tanya_done
-RAMBAM_DONE := data/.$(n).rambam_done
+.PHONY: all publish test lint
 
-HTM_FILES := $(wildcard data/*.htm)
+all:
+	uv run src/make_month.py $(YEAR) $(MONTHS)
 
-.PHONY: all open
+publish:
+	uv run src/make_month.py $(YEAR) $(MONTHS) --publish
 
-all: $(PDF)
+test:
+	uv run pytest -q
 
-$(JSONL_RAW): $(HTM_FILES)
-	./src/parse_month.sh $(mc) $@
-
-$(JSONL): $(JSONL_RAW)
-	cp $< $@
-
-$(TANYA_DONE): $(JSONL)
-	python src/add_tanya.py $(JSONL)
-	touch $@
-
-$(RAMBAM_DONE): $(JSONL)
-	python src/add_rambam.py $(JSONL)
-	touch $@
-
-$(HTML): $(TANYA_DONE) $(RAMBAM_DONE)
-	python src/jsonl2html.py $(JSONL) --title "Chitas Checklist $(mc) $(y)" > $@
-
-$(PDF): $(HTML)
-	DYLD_LIBRARY_PATH=/opt/homebrew/lib python src/html2pdf.py $(HTML)
-
-open: $(PDF)
-	open $(PDF)
+lint:
+	uv run ruff check src tests

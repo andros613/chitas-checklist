@@ -1,375 +1,194 @@
 #!/usr/bin/env python3
-"""Convert calendar JSONL to HTML checklist table."""
+"""Render a month of Chitas checklist rows (JSONL from make_month.py) as a print-ready A4 HTML page."""
+
+from __future__ import annotations
 
 import argparse
 import json
 import logging
-import re
 import time
-from datetime import datetime
+from datetime import date
+from html import escape
 from pathlib import Path
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
 
+DAY_ABBREV = {"Sunday": "Sun", "Monday": "Mon", "Tuesday": "Tue", "Wednesday": "Wed",
+              "Thursday": "Thu", "Friday": "Fri", "Shabbat": "Shabbat"}
+TANYA_BOOK_SHORT = {"Likutei Amarim": "Likutei Amarim", "Shaar Hayichud Vehaemunah": "Shaar Hayichud",
+                    "Igeret HaTeshuva": "Igeret HaTeshuva", "Iggeret HaKodesh": "Iggeret HaKodesh"}
+TANYA_POS = {"beginning": "beg.", "middle": "mid.", "end": "end", "whole": ""}
+
+# Usable table height on A4 (297mm) after page margins, header, column header and footer.
+TABLE_BODY_MM = 236.0
+
+CSS = """
+@page { size: A4; margin: 9mm 9mm 8mm 9mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Avenir Next', 'Avenir', 'Helvetica Neue', Arial, sans-serif; color: #1f2933;
+       font-size: 8.6pt; margin: 0; }
+header { display: flex; align-items: flex-end; justify-content: space-between;
+         border-bottom: 2px solid #1f3a5f; padding-bottom: 2mm; margin-bottom: 2.5mm; }
+header h1 { font-size: 17pt; font-weight: 600; margin: 0; color: #1f3a5f; letter-spacing: .2px; }
+header h1 .month { font-weight: 400; color: #46607f; }
+header .range { font-size: 8.5pt; color: #5b6b7d; margin-top: .6mm; }
+header .bh { font-family: 'Arial Hebrew', 'Times New Roman', serif; font-size: 13pt; color: #1f3a5f;
+             align-self: flex-start; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+thead th { font-size: 7.4pt; font-weight: 600; text-transform: uppercase; letter-spacing: .35px;
+           color: #ffffff; background: #1f3a5f; padding: 1.4mm 1.2mm; text-align: left;
+           line-height: 1.15; vertical-align: bottom; }
+thead th.chk { text-align: center; padding: 1.4mm 0; }
+thead th .sub { display: block; font-size: 6pt; font-weight: 400; text-transform: none;
+                letter-spacing: 0; color: #c9d6e6; }
+tbody td { border-bottom: .5pt solid #d5dce4; padding: 0 1.2mm; vertical-align: middle;
+           line-height: 1.12; overflow: hidden; }
+tbody tr { height: var(--row-h); }
+tbody tr.shabbat td { background: #fbf3dc; }
+tbody tr.shabbat td.day { font-weight: 600; color: #8a5a00; }
+tbody tr.week-end td { border-bottom: 1.3pt solid #9aa8b8; }
+tbody tr.special td.special { color: #1b5e9a; font-weight: 500; }
+td.heday { font-weight: 600; font-size: 10pt; text-align: right; padding-right: .8mm; }
+td.heheb { font-family: 'Arial Hebrew', serif; font-size: 8.5pt; color: #6b7a8c; text-align: left; padding-left: .4mm; }
+td.en { color: #5b6b7d; white-space: nowrap; }
+td.day { color: #5b6b7d; }
+td.special { font-size: 7.4pt; }
+td.chumash .parsha { font-weight: 600; }
+td.chumash .aliyah { float: right; color: #46607f; font-weight: 600; }
+td.tanya .book { display: block; font-size: 6.4pt; text-transform: uppercase; letter-spacing: .3px;
+                 color: #8a5a00; line-height: 1.05; }
+td.ksa { font-variant-numeric: tabular-nums; }
+td.na { color: #9aa8b8; text-align: center; }
+td.chk { text-align: center; padding: 0; }
+td.chk span { display: inline-block; width: 3.3mm; height: 3.3mm; border: .9pt solid #6b7a8c;
+              border-radius: .7mm; background: #fff; vertical-align: middle; }
+col.c-heday { width: 4.5%; } col.c-heheb { width: 4.5%; } col.c-en { width: 6.5%; } col.c-day { width: 6.5%; }
+col.c-special { width: 15%; } col.c-chumash { width: 12%; } col.c-teh { width: 9%; }
+col.c-tanya { width: 13%; } col.c-ksa { width: 11%; } col.c-chk { width: 3.6%; }
+footer { margin-top: 2.2mm; font-size: 6.3pt; color: #7b8794; text-align: center; line-height: 1.35; }
+footer strong { color: #46607f; }
+"""
+
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
-        description="Convert calendar JSONL to HTML checklist table"
-    )
-    parser.add_argument(
-        "input_file",
-        type=Path,
-        help="Path to the JSONL file",
-    )
-    parser.add_argument(
-        "-o",
-        "--output",
-        type=Path,
-        default=None,
-        help="Output HTML file path (default: stdout)",
-    )
-    parser.add_argument(
-        "--title",
-        type=str,
-        default="Chitas Checklist",
-        help="Title for the HTML page",
-    )
-    parser.add_argument(
-        "--short-month",
-        action="store_true",
-        help="Use combined Tehillim 140-150 for day 29 (for 29-day months)",
-    )
-    return parser.parse_args()
+    p = argparse.ArgumentParser(description="Render Chitas checklist JSONL as A4 HTML")
+    p.add_argument("input_file", type=Path, help="JSONL from make_month.py")
+    p.add_argument("-o", "--output", type=Path, default=None, help="Output HTML (default: stdout)")
+    p.add_argument("--title", default=None, help="Month title, e.g. 'Tevet 5787' (default: from data)")
+    return p.parse_args()
 
 
-# Tehillim monthly schedule: day of Hebrew month -> Psalm range
-TEHILLIM_SCHEDULE = {
-    1: "1-9",
-    2: "10-17",
-    3: "18-22",
-    4: "23-28",
-    5: "29-34",
-    6: "35-38",
-    7: "39-43",
-    8: "44-48",
-    9: "49-54",
-    10: "55-59",
-    11: "60-65",
-    12: "66-68",
-    13: "69-71",
-    14: "72-76",
-    15: "77-78",
-    16: "79-82",
-    17: "83-87",
-    18: "88-89",
-    19: "90-96",
-    20: "97-103",
-    21: "104-105",
-    22: "106-107",
-    23: "108-112",
-    24: "113-118",
-    25: "119:\n1-96",
-    26: "119:\n97-176",
-    27: "120-134",
-    28: "135-139",
-    29: "140-144",
-    30: "145-150",  # On 29-day months, this is recited on day 29
-}
+def _fmt_date(iso: str) -> str:
+    d = date.fromisoformat(iso)
+    return f"{d.strftime('%b')} {d.day}"
 
 
-def get_tehillim_for_day(he_date: str, short_month: bool = False) -> str:
-    """Get Tehillim portion for a Hebrew date like '1 Shevat' or '15 Tevet'.
-
-    If short_month is True, day 29 returns '140-150' (combined day 29+30).
-    """
-    if not he_date:
-        return ""
-    # Extract the day number from the beginning of the Hebrew date
-    parts = he_date.split()
-    if not parts:
-        return ""
-    try:
-        day_num = int(parts[0])
-    except ValueError:
-        return ""
-    if short_month and day_num == 29:
-        return "140-150"
-    return TEHILLIM_SCHEDULE.get(day_num, "")
+def _range_text(rows: list[dict]) -> str:
+    a, b = date.fromisoformat(rows[0]["en_date"]), date.fromisoformat(rows[-1]["en_date"])
+    left = f"{a.strftime('%B')} {a.day}" + (f", {a.year}" if a.year != b.year else "")
+    return f"{left} – {b.strftime('%B')} {b.day}, {b.year}"
 
 
-def get_tanya_book_name(tanya: str) -> str:
-    """Extract book name from tanya string (e.g., 'Likutei Amarim' from 'Likutei Amarim, middle of Chapter 19')."""
-    if not tanya:
-        return ""
-    # Book name is everything before the first comma
-    if "," in tanya:
-        return tanya.split(",")[0].strip()
-    return tanya.strip()
+def _chk() -> str:
+    return '<td class="chk"><span></span></td>'
 
 
-def abbreviate_tanya(tanya: str, prev_book_name: str = "") -> str:
-    """Abbreviate Tanya section text for display.
-
-    If prev_book_name matches current book name, drop the book name entirely.
-    """
-    if not tanya:
-        return ""
-
-    current_book = get_tanya_book_name(tanya)
-    result = tanya
-
-    # If same book as previous row, drop the book name
-    if current_book and current_book == prev_book_name:
-        # Remove "BookName, " from the beginning
-        result = result.replace(f"{current_book}, ", "")
-
-    result = result.replace("Chapter", "Ch.")
-    result = result.replace("beginning", "beg.")
-    result = result.replace("middle", "mid.")
-    result = result.replace(" of ", " ")
-    return result
-
-
-def abbreviate_rambam(rambam: str, prev_header: str = "") -> str:
-    """Abbreviate Rambam chapter text for display.
-
-    Replaces 'Chapter' with 'Ch.' and drops the header name if same as previous row,
-    replacing it with '""'.
-    """
-    if not rambam:
-        return ""
-    rambam = rambam.replace("Chapter", "Ch.")
-    rambam = rambam.replace(" - ", ": ")
-    rambam = rambam.replace(" and ", " & ")
-    if ": " in rambam:
-        header, rest = rambam.rsplit(": ", 1)
-        if header == prev_header:
-            return f'"" {rest}'
-    return rambam
-
-
-def get_rambam_header_and_rest(rambam: str) -> tuple[str, str]:
-    """Extract the header (book/section name) from a Rambam string."""
-    rambam = rambam.replace("Chapter", "Ch.")
-    rambam = rambam.replace(" - ", ": ")
-    rambam = rambam.replace(" and ", " & ")
-    if ": " in rambam:
-        return rambam.rsplit(": ", 1)
-    return rambam, None
-
-
-_WORD_TO_NUM = {
-    "One": "1", "Two": "2", "Three": "3", "Four": "4", "Five": "5",
-    "Six": "6", "Seven": "7", "Eight": "8", "Nine": "9",
-}
-
-
-def abbreviate_special_events(events: list[str]) -> list[str]:
-    """Abbreviate special event list, combining Omer day + Tonight Count into one entry.
-
-    e.g. ['Passover', 'Omer: Day Three', 'Tonight Count 4']
-      -> ['Passover', 'Omer: 3 (Count 4)']
-    """
-    omer = next((e for e in events if e.startswith("Omer:")), None)
-    tonight = next((e for e in events if e.startswith("Tonight Count")), None)
-
-    if not omer:
-        return events
-
-    day_str = omer.split("Day ", 1)[1].strip() if "Day " in omer else omer.split(":", 1)[1].strip()
-    for word, num in _WORD_TO_NUM.items():
-        day_str = day_str.replace(word, num)
-
-    if tonight:
-        count = re.search(r"\d+", tonight)
-        combined = f"Omer: Day {day_str} (Tonight Count {count.group()})" if count else f"Omer: Day {day_str}"
-    else:
-        combined = f"Omer: Day {day_str}"
-
-    return [combined if e == omer else e for e in events if e != tonight]
-
-
-def format_short_date(en_date: str) -> str:
-    """Convert date like '1/10/2026' or '12/28/2025' to 'Jan 10'."""
-    try:
-        dt = datetime.strptime(en_date, "%m/%d/%Y")
-    except ValueError:
-        # Try alternate format without leading zeros
-        dt = datetime.strptime(en_date, "%m/%d/%Y".replace("%m", "%m").replace("%d", "%d"))
-        parts = en_date.split("/")
-        dt = datetime(int(parts[2]), int(parts[0]), int(parts[1]))
-    return dt.strftime("%b %d").replace(" 0", " ")
-
-
-def generate_html(entries: list[dict], title: str, short_month: bool = False) -> str:
-    """Generate HTML table from calendar entries."""
-    html_parts = [
-        "<!DOCTYPE html>",
-        "<html lang=\"en\">",
-        "<head>",
-        "  <meta charset=\"UTF-8\">",
-        "  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
-        f"  <title>{title}</title>",
-        "  <style>",
-        "    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 4px 10px; font-size: 11px; }",
-        "    h1 { text-align: center; font-size: 16px; margin-bottom: 2px; }",
-        "    table { border-collapse: collapse; width: 100%; max-width: 900px; margin: 0 auto; table-layout: fixed; }",
-        "    th, td { border: 1px solid #ccc; padding: 3px 5px; text-align: left; overflow: hidden; font-size: 11px; }",
-        "    th { background-color: #f5f5f5; font-weight: 600; }",
-        "    tr:nth-child(even) { background-color: #fafafa; }",
-        "    tr.shabbat { background-color: #fff3cd; font-weight: 500; }",
-        "    tr.special { background-color: #e3f2fd; }",
-        "    .parsha { font-style: italic; }",
-        "    .checkbox { width: 15px; text-align: center; }",
-        "    .col-hedate { width: 60px; }",
-        "    .col-endate { width: 45px; }",
-        "    .col-day { width: 45px; }",
-        "    .col-special { width: 90px; }",
-        "    .col-chumash { width: 90px; }",
-        "    .col-tehillim { width: 50px; }",
-        "    .col-tanya { width: 85px; }",
-        "    .col-rambam { width: 65px; }",
-        "    .bh { position: absolute; top: 10px; right: 20px; font-size: 18px; }",
-        "    .license { margin-top: 5px; text-align: center; font-size: 12px; color: #666; }",
-        "  </style>",
-        "</head>",
-        "<body>",
-        "  <div class=\"bh\">ב״ה</div>",
-        f"  <h1>{title}</h1>",
-        "  <table>",
-        "    <thead>",
-        "      <tr>",
-        "        <th class=\"col-hedate\">Hebrew Date</th>",
-        "        <th class=\"col-endate\">English Date</th>",
-        "        <th class=\"col-day\">Day</th>",
-        "        <th class=\"col-special\">Special</th>",
-        "        <th class=\"col-chumash\">Chumash-Rashi</th>",
-        "        <th class=\"checkbox\">✓</th>",
-        "        <th class=\"col-tehillim\">Tehillim</th>",
-        "        <th class=\"checkbox\">✓</th>",
-        "        <th class=\"col-tanya\">Tanya</th>",
-        "        <th class=\"checkbox\">✓</th>",
-        "        <th class=\"col-rambam\">Rambam 1 Ch.</th>",
-        "        <th class=\"checkbox\">✓</th>",
-        "      </tr>",
-        "    </thead>",
-        "    <tbody>",
+def generate_html(rows: list[dict], title: str) -> str:
+    """Build the full HTML document. `title` is the month, e.g. 'Tevet 5787'."""
+    if not rows:
+        raise ValueError("No rows to render")
+    row_h = TABLE_BODY_MM / len(rows)
+    out = [
+        "<!DOCTYPE html>", '<html lang="en">', "<head>", '<meta charset="UTF-8">',
+        f"<title>Chitas Checklist {escape(title)}</title>",
+        f"<style>:root {{ --row-h: {row_h:.2f}mm; }}{CSS}</style>", "</head>", "<body>",
+        "<header><div>",
+        f'<h1>Chitas Checklist <span class="month">· {escape(title)}</span></h1>',
+        f'<div class="range">{escape(_range_text(rows))}</div>',
+        '</div><div class="bh">ב״ה</div></header>',
+        "<table>",
+        "<colgroup>",
+        '<col class="c-heday"><col class="c-heheb"><col class="c-en"><col class="c-day">'
+        '<col class="c-special"><col class="c-chumash"><col class="c-chk"><col class="c-teh">'
+        '<col class="c-chk"><col class="c-tanya"><col class="c-chk"><col class="c-chk">'
+        '<col class="c-ksa"><col class="c-chk">',
+        "</colgroup>",
+        "<thead><tr>",
+        '<th colspan="2">Hebrew</th><th>Date</th><th>Day</th><th>Special</th>',
+        '<th colspan="2">Chumash<span class="sub">with Rashi</span></th>',
+        '<th colspan="2">Tehillim</th>',
+        '<th colspan="2">Tanya</th>',
+        '<th class="chk">Ram<br>bam</th>',
+        '<th colspan="2">Kitzur SA<span class="sub">siman:se\'if</span></th>',
+        "</tr></thead>", "<tbody>",
     ]
 
-    prev_tanya_book = ""
-    prev_rambam_header = ""
-    prev_parsha = ""
+    prev_parsha = prev_book = None
+    for r in rows:
+        is_shabbat = r["day_of_week"] == "Shabbat"
+        classes = [c for c, on in (("shabbat", is_shabbat), ("week-end", is_shabbat),
+                                   ("special", bool(r["special_events"]))) if on]
+        cls = f' class="{" ".join(classes)}"' if classes else ""
 
-    for entry in entries:
-        he_date = entry.get("he_date", "")
-        en_date = entry.get("en_date", "")
-        short_date = format_short_date(en_date) if en_date else ""
-        parsha = entry.get("parsha") or ""
-        day_of_week = entry.get("day_of_week", "")
-        special_events = entry.get("special_events", [])
-
-        # Determine row class
-        row_class = ""
-        if day_of_week == "Shabbat":
-            row_class = "shabbat"
-        elif special_events:
-            row_class = "special"
-
-        class_attr = f' class="{row_class}"' if row_class else ""
-
-        special_display = ", ".join(abbreviate_special_events(special_events)) if special_events else ""
-
-        # Aliyah number: Sunday=1, Monday=2, ..., Shabbat=7
-        day_to_aliyah = {
-            "Sunday": 1, "Monday": 2, "Tuesday": 3, "Wednesday": 4,
-            "Thursday": 5, "Friday": 6, "Shabbat": 7
-        }
-        # Abbreviate day names
-        day_abbrev = {
-            "Sunday": "Sun", "Monday": "Mon", "Tuesday": "Tue", "Wednesday": "Wed",
-            "Thursday": "Thu", "Friday": "Fri", "Shabbat": "Shabbat"
-        }
-        aliyah_num = day_to_aliyah.get(day_of_week)
-        if parsha and aliyah_num:
-            parsha_label = '"" ' if parsha == prev_parsha else f"{parsha}: "
-            chumash_display = f"{parsha_label}{aliyah_num}"
+        if r["parsha"] != prev_parsha:
+            chumash = (f'<td class="chumash"><span class="parsha">{escape(r["parsha"])}</span>'
+                       f'<span class="aliyah">{r["aliyah"]}</span></td>')
         else:
-            chumash_display = ""
-        prev_parsha = parsha
-        tehillim_display = get_tehillim_for_day(he_date, short_month)
-        tanya_raw = entry.get("tanya") or ""
-        tanya_display = abbreviate_tanya(tanya_raw, prev_tanya_book)
-        prev_tanya_book = get_tanya_book_name(tanya_raw)
-        day_display = day_abbrev.get(day_of_week, day_of_week)
+            chumash = f'<td class="chumash cont"><span class="aliyah">{r["aliyah"]}</span></td>'
+        prev_parsha = r["parsha"]
 
-        html_parts.append(f"      <tr{class_attr}>")
-        html_parts.append(f"        <td>{he_date}</td>")
-        html_parts.append(f"        <td>{short_date}</td>")
-        html_parts.append(f"        <td>{day_display}</td>")
-        html_parts.append(f"        <td>{special_display}</td>")
-        html_parts.append(f"        <td>{chumash_display}</td>")
-        html_parts.append("        <td class=\"checkbox\">☐</td>")
-        html_parts.append(f"        <td>{tehillim_display}</td>")
-        html_parts.append("        <td class=\"checkbox\">☐</td>")
-        html_parts.append(f"        <td>{tanya_display}</td>")
-        html_parts.append("        <td class=\"checkbox\">☐</td>")
-        rambam_raw = entry.get("rambam_1_ch") or ""
-        rambam_display = abbreviate_rambam(rambam_raw, prev_rambam_header)
-        prev_rambam_header, _ = get_rambam_header_and_rest(rambam_raw)
-        html_parts.append(f"        <td>{rambam_display}</td>")
-        html_parts.append("        <td class=\"checkbox\">☐</td>")
-        html_parts.append("      </tr>")
+        t = r["tanya"]
+        section = "Intro" if t["unit"] == "Introduction" else (
+            f'{"Ep." if t["unit"] == "Epistle" else "Ch."} {t["chapter"]}')
+        tanya_txt = f'{TANYA_POS[t["position"]]} {section}'.strip()
+        book = (f'<span class="book">{escape(TANYA_BOOK_SHORT[t["book"]])}</span>'
+                if t["book"] != prev_book else "")
+        prev_book = t["book"]
 
-    html_parts.extend([
-        "    </tbody>",
-        "  </table>",
-        "  <div class=\"license\">",
-        "    <p><strong>CC BY-SA 4.0</strong> - This work is licensed under the "
-        "Creative Commons Attribution-ShareAlike 4.0 International License. "
-        # "You are free to share and adapt this material, provided you give appropriate credit and distribute your "
-        # "contributions under the same license. "
-        "Data from Chabad.org. "
-        "Created with the help of Claude Code. "
-        "Amichai Andy Rosenbaum &lt;andros613@proton.me&gt;</p>",
-        "  </div>",
-        "</body>",
-        "</html>",
-    ])
+        ksa = f'<td class="ksa">{escape(r["ksa"])}</td>' if r["ksa"] else '<td class="ksa na">—</td>'
+        out += [
+            f"<tr{cls}>",
+            f'<td class="heday">{r["he_day"]}</td><td class="heheb" dir="rtl">{escape(r["he_day_hebrew"])}</td>',
+            f'<td class="en">{_fmt_date(r["en_date"])}</td>',
+            f'<td class="day">{DAY_ABBREV[r["day_of_week"]]}</td>',
+            f'<td class="special">{escape(", ".join(r["special_events"]))}</td>',
+            chumash, _chk(),
+            f'<td class="teh">{escape(r["tehillim"])}</td>', _chk(),
+            f'<td class="tanya">{book}{escape(tanya_txt)}</td>', _chk(),
+            _chk(),
+            ksa, _chk() if r["ksa"] else '<td class="chk"></td>',
+            "</tr>",
+        ]
 
-    return "\n".join(html_parts)
+    out += [
+        "</tbody></table>",
+        "<footer>",
+        "<strong>CC BY-SA 4.0</strong> · Data: Hebcal.com (CC BY 4.0) and pyluach. "
+        "Chitas and Rambam (1 chapter) per the Chabad daily schedule; Kitzur Shulchan Aruch Yomi per "
+        "kitzuryomi.org. Created with the help of Claude Code. "
+        "Amichai Andy Rosenbaum &lt;andros613@proton.me&gt;",
+        "</footer>",
+        "</body></html>",
+    ]
+    return "\n".join(out)
 
 
 def main() -> None:
-    start_time = time.time()
-
+    t0 = time.time()
     args = parse_args()
-
     if not args.input_file.exists():
         raise ValueError(f"Input file not found: {args.input_file}")
-
-    logger.info(f"Reading {args.input_file}")
-    lines = args.input_file.read_text(encoding="utf-8").strip().split("\n")
-
-    entries = []
-    for line in lines:
-        if line.strip():
-            entries.append(json.loads(line))
-
-    logger.info(f"Loaded {len(entries)} entries")
-
-    html_output = generate_html(entries, args.title, args.short_month)
-
+    rows = [json.loads(line) for line in args.input_file.read_text(encoding="utf-8").splitlines() if line.strip()]
+    title = args.title or f'{rows[0]["he_month"]}'
+    html = generate_html(rows, title)
     if args.output:
-        args.output.write_text(html_output, encoding="utf-8")
+        args.output.write_text(html, encoding="utf-8")
         logger.info(f"Output written to {args.output}")
     else:
-        print(html_output)
-
-    elapsed = time.time() - start_time
-    minutes = int(elapsed // 60)
-    seconds = elapsed % 60
-    logger.info(f"Completed in {minutes}m {seconds:.2f}s")
+        print(html)
+    elapsed = time.time() - t0
+    logger.info(f"Completed in {int(elapsed // 60)}m {elapsed % 60:.2f}s")
 
 
 if __name__ == "__main__":

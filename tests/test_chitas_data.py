@@ -2,6 +2,7 @@
 
 import json
 from datetime import date, timedelta
+from itertools import pairwise
 from pathlib import Path
 
 import pytest
@@ -76,7 +77,7 @@ def test_parse_tanya_ref() -> None:
 
 
 def test_tanya_position_rules() -> None:
-    la = lambda ch, p: TanyaRef("Likutei Amarim", "Chapter", ch, p)  # noqa: E731
+    la = lambda ch, p: TanyaRef("Likutei Amarim", "Chapter", ch, p)
     assert tanya_position(la(11, 1), la(12, 1)) == "whole"
     assert tanya_position(la(19, 1), la(19, 7)) == "beginning"
     assert tanya_position(la(19, 7), la(19, 10)) == "middle"
@@ -95,7 +96,7 @@ def test_tanya_matches_chabad_for_all_of_5786() -> None:
     refs = [(i["date"], parse_tanya_ref(i["title_orig"])) for i in fx["hebcal_tanya"]]
     checked = 0
     mismatches = []
-    for (d, ref), (_, nxt) in zip(refs, refs[1:]):
+    for (d, ref), (_, nxt) in pairwise(refs):
         expected = fx["chabad_expected"].get(d)
         if expected is None:
             continue

@@ -1,0 +1,47 @@
+"""Smoke tests for HTML rendering and the snapshot range (no network, no PDF)."""
+
+import json
+from datetime import date
+from pathlib import Path
+
+import pytest
+
+from chitas_data import build_month_rows, resolve_month
+from jsonl2html import generate_html
+from make_month import snapshot_range
+
+FIXTURE = Path(__file__).parent / "fixtures" / "hebcal_5787_tevet_adar1.json"
+
+
+@pytest.fixture(scope="module")
+def adar_rows() -> list[dict]:
+    items = json.loads(FIXTURE.read_text())["items"]
+    return build_month_rows(resolve_month(5787, "adar_i"), items)
+
+
+def test_html_has_all_rows_and_columns(adar_rows: list[dict]) -> None:
+    html = generate_html(adar_rows, "Adar I 5787")
+    assert html.count("<tr") == 1 + 30  # header + days
+    for header in ("Chumash", "Tehillim", "Tanya", "Ram<br>bam", "Kitzur"):
+        assert header in html
+    assert "Purim Katan" in html
+    assert "—" in html  # 30 Adar I has no KSA reading
+    assert "ב״ה" in html
+
+
+def test_html_escapes_text(adar_rows: list[dict]) -> None:
+    rows = [dict(r) for r in adar_rows]
+    rows[0] = {**rows[0], "special_events": ["<script>x</script>"]}
+    html = generate_html(rows, "A & B")
+    assert "<script>x" not in html and "&lt;script&gt;" in html and "A &amp; B" in html
+
+
+def test_generate_html_rejects_empty() -> None:
+    with pytest.raises(ValueError, match="No rows"):
+        generate_html([], "x")
+
+
+def test_snapshot_range_covers_whole_weeks_plus_one() -> None:
+    start, end = snapshot_range(resolve_month(5787, "tevet"))  # 1 Tevet = Fri 2026-12-11
+    assert start == date(2026, 12, 6)  # Sunday before
+    assert end == date(2027, 1, 16)  # Shabbat after 29 Tevet (Fri Jan 8) + 7 days

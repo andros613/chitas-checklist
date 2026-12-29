@@ -308,7 +308,7 @@ def generate_html(rows: list[dict], title: str, style: str = DEFAULT_STYLE) -> s
     note = " · ".join(notes)
     out += [
         "</tbody></table>",
-        f'<footer><span>{note}</span><span>Sources: Hebcal.com (CC BY 4.0) · kitzuryomi.org'
+        f'<footer><span>{note}</span><span>Sources: Chabad.org · Hebcal.com (CC BY 4.0) · kitzuryomi.org'
         '<span class="sep">|</span>CC BY-SA 4.0 · Amichai Rosenbaum</span></footer>',
         "</body></html>",
     ]

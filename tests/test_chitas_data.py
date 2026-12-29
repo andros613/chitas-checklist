@@ -189,3 +189,37 @@ def test_build_raises_on_hebrew_date_mismatch() -> None:
             i["hdate"] = "5 Sh'vat 5787"
     with pytest.raises(ValueError, match="disagree"):
         build_month_rows(resolve_month(5787, "shevat"), items)
+
+
+# ---------- leap-year Kitzur track (kitzuryomi.org Leap-Year-Schedule.pdf, Option B) ----------
+
+def test_leap_track_covers_each_day_once() -> None:
+    from chitas_data import KSA_LEAP_TRACK_B, leap_ksa
+
+    used = [leap_ksa("adar_i", d) for d in range(23, 30)] + [leap_ksa("adar_ii", d) for d in range(1, 23)]
+    assert [u[0] for u in used] == KSA_LEAP_TRACK_B and {u[1] for u in used} == {"leap_review"}
+    assert len(KSA_LEAP_TRACK_B) == 29
+    assert leap_ksa("adar_i", 30) == (None, "none")
+    assert leap_ksa("adar_i", 22) is None and leap_ksa("shevat", 25) is None
+    assert leap_ksa("adar_ii", 23) == ("107:1-108:3", "regular")
+
+
+def test_build_adar_i_5787_leap_track_from_23rd() -> None:
+    rows = build_month_rows(resolve_month(5787, "adar_i"), _hebcal_items())
+    assert rows[21]["ksa"] == "76:5–13" and rows[21]["ksa_kind"] == "regular"
+    assert rows[22]["ksa"] == "6:1–4" and rows[22]["ksa_kind"] == "leap_review"
+    assert rows[28]["ksa"] == "16:1–end"
+
+
+def test_build_adar_ii_5787() -> None:
+    items = json.loads((FIXTURES / "hebcal_5787_adar2.json").read_text())["items"]
+    rows = build_month_rows(resolve_month(5787, "adar_ii"), items)
+    assert len(rows) == 29 and rows[0]["en_date"] == "2027-03-10"
+    by_day = {r["he_day"]: r for r in rows}
+    assert by_day[1]["ksa"] == "17:1–7"  # Hebcal has the typo "11:1-17:7"
+    assert by_day[2]["ksa"] == "17:8–18:2"  # Hebcal: "17-8:18"
+    assert by_day[20]["ksa"] == "55:2–56:4"  # Hebcal: "55:2-56"
+    assert by_day[22]["ksa"] == "57:2–end" and by_day[22]["ksa_kind"] == "leap_review"
+    assert by_day[23]["ksa"] == "107:1–108:3" and by_day[23]["ksa_kind"] == "regular"
+    assert by_day[29]["ksa"] == "111:14–112:4" and by_day[29]["tehillim"] == "140-150"
+    assert "Purim" in by_day[14]["special_events"]

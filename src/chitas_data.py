@@ -209,6 +209,33 @@ def format_ksa(title: str) -> str:
     return f"{start}–{end}"
 
 
+# Leap years: kitzuryomi.org has no Adar II calendar. Its Leap-Year-Schedule.pdf gives two 29-day tracks
+# and says to start on 23 Adar I, "before Hilchos Pesach begins". We use Option B (review of Hilchot
+# Brachot v'Tefilah, i.e. Kitzur simanim), transcribed from that PDF. Hebcal's copy of Option B has errors
+# (days 2, 3, 8, 9, 27) and places the track in Adar II instead, so we do not use Hebcal for these days.
+KSA_LEAP_TRACK_B = [
+    "6:1-4", "6:5-10", "6:11-7:E", "14:1-8", "15:1-6", "15:7-E", "16:1-E", "17:1-7", "17:8-18:2", "18:3-9",
+    "18:10-14", "18:15-E", "19:1-7", "19:8-E", "43:1-E", "44:1-11", "44:12-E", "50:1-10", "50:11-51:1",
+    "51:2-7", "51:8-E", "52:1-7", "52:8-15", "52:16-53:2", "53:3-54:3", "54:4-55:1", "55:2-56:4",
+    "56:5-57:1", "57:2-E",
+]
+# Regular-calendar 23-29 Adar (laws of Pesach), learned on 23-29 Adar II in a leap year. Matches both
+# kitzuryomi.org's yearly calendar and Hebcal's regular Adar.
+KSA_ADAR_23_29 = ["107:1-108:3", "108:4-109:6", "109:7-110:5", "110:6-12", "110:13-111:6", "111:7-13",
+                  "111:14-112:4"]
+
+
+def leap_ksa(slug: str, day: int) -> tuple[str | None, str] | None:
+    """Leap-year Adar override: (reading or None, kind) with kind 'leap_review' or 'regular'; else None."""
+    if slug == "adar_i" and day >= 23:
+        return (None, "none") if day == 30 else (KSA_LEAP_TRACK_B[day - 23], "leap_review")
+    if slug == "adar_ii":
+        if day <= 22:
+            return KSA_LEAP_TRACK_B[day + 6], "leap_review"
+        return KSA_ADAR_23_29[day - 23], "regular"
+    return None
+
+
 def chanukah_label(title: str) -> str:
     """Hebcal labels Chanukah by the candles lit on that date's evening; we label the daytime day."""
     if m := re.fullmatch(r"Chanukah: (\d) Candles?", title):
@@ -240,6 +267,9 @@ CHABAD_DATES: dict[tuple[int, int], str] = {
     (5, 20): "Chof Av",
     (6, 18): "Chai Elul",
 }
+# Hebcal spelling -> spelling used on Chabad calendars.
+PARSHA_SPELLING = {"Shmini": "Shemini", "Achrei Mot": "Acharei Mot"}
+HOLIDAY_SPELLING = {"Ta'anit Esther": "Fast of Esther"}
 _SKIP_HOLIDAYS = {"Chag HaBanot", "Rosh Hashana LaBehemot", "Leil Selichot"}
 
 
@@ -331,7 +361,8 @@ def build_month_rows(spec: MonthSpec, raw_items: list[dict]) -> list[dict]:
         if (("hebdate", sat)) not in by_cat:
             continue  # outside the snapshot; assign_parshiyot raises if it is actually needed
         p = by_cat.get(("parashat", sat), [])
-        shabbat_parsha[sat] = p[0].title.removeprefix("Parashat ") if p else None
+        name = p[0].title.removeprefix("Parashat ") if p else None
+        shabbat_parsha[sat] = "-".join(PARSHA_SPELLING.get(x, x) for x in name.split("-")) if name else None
     parshiyot = assign_parshiyot(list(spec.dates), shabbat_parsha)
 
     # Tanya refs for every day plus the day after the month (position needs tomorrow's start).
@@ -357,12 +388,15 @@ def build_month_rows(spec: MonthSpec, raw_items: list[dict]) -> list[dict]:
         pos = tanya_position(ref, tanya_refs[d + timedelta(days=1)])
 
         ksa_items = by_cat.get(("kitzurShulchanAruch", d), [])
-        if ksa_items:
+        ksa_kind = "regular"
+        if (override := leap_ksa(spec.slug, day)) is not None:
+            raw, ksa_kind = override
+            ksa = format_ksa(raw) if raw else None
+            if raw is None:
+                skipped_ksa += 1
+                logger.info(f"No Kitzur Shulchan Aruch reading on 30 Adar I ({d}), as expected")
+        elif ksa_items:
             ksa = format_ksa(ksa_items[0].title)
-        elif spec.slug == "adar_i" and day == 30:
-            ksa = None  # the KSA Yomi calendar has no reading for 30 Adar I
-            skipped_ksa += 1
-            logger.info(f"No Kitzur Shulchan Aruch reading on 30 Adar I ({d}), as expected")
         else:
             raise ValueError(f"Missing Hebcal kitzurShulchanAruch item for {d}")
 
@@ -373,9 +407,10 @@ def build_month_rows(spec: MonthSpec, raw_items: list[dict]) -> list[dict]:
             title = _clean(it.title_orig or it.title)
             if title in _SKIP_HOLIDAYS:
                 continue
+            title = HOLIDAY_SPELLING.get(title, title)
             if title.startswith("Chanukah"):
                 title = chanukah_label(title)
-            elif it.subcat == "fast":
+            elif it.subcat == "fast" and "Fast" not in title:
                 title = f"{title} (fast)"
             events.append(title)
         if by_cat.get(("mevarchim", d)):
@@ -401,6 +436,7 @@ def build_month_rows(spec: MonthSpec, raw_items: list[dict]) -> list[dict]:
                 "position": pos, "text": tanya_chabad_text(ref, pos),
             },
             "ksa": ksa,
+            "ksa_kind": ksa_kind,
         })
     logger.info(f"Built {len(rows)} rows for {spec.title}; {skipped_ksa} day(s) without a KSA reading")
     return rows

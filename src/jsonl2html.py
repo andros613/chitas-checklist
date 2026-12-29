@@ -75,6 +75,7 @@ td.tanya .book { display: block; font-size: 6.2pt; text-transform: uppercase; le
                  color: #6b7f99; line-height: 1.05; }
 td.ksa { font-variant-numeric: tabular-nums; font-size: 8.2pt; }
 td.ksa .seasonal { color: #1b5e9a; }
+td.ksa.leap { font-style: italic; }
 td.na { color: #9aa8b8; }
 col.c-heday { width: 4%; } col.c-heheb { width: 4.3%; } col.c-en { width: 6.8%; } col.c-day { width: 7%; }
 col.c-special { width: 16%; } col.c-chumash { width: 11.4%; } col.c-teh { width: 9.4%; }
@@ -226,7 +227,8 @@ def generate_html(rows: list[dict], title: str, style: str = DEFAULT_STYLE) -> s
     if style not in STYLES:
         raise ValueError(f"Unknown style {style!r}; expected one of {sorted(STYLES)}")
     row_h = TABLE_BODY_MM / len(rows)
-    seasonal = ksa_seasonal_flags([r["ksa"] for r in rows])
+    is_leap = [r.get("ksa_kind") == "leap_review" for r in rows]
+    seasonal = ksa_seasonal_flags([None if lp else r["ksa"] for r, lp in zip(rows, is_leap, strict=True)])
     first_book = TANYA_BOOK_SHORT[rows[0]["tanya"]["book"]]
     out = [
         "<!DOCTYPE html>", '<html lang="en">', "<head>", '<meta charset="UTF-8">',
@@ -258,7 +260,7 @@ def generate_html(rows: list[dict], title: str, style: str = DEFAULT_STYLE) -> s
 
     prev_parsha, prev_book = None, rows[0]["tanya"]["book"]  # first book is named in the header
     week = 0
-    for r, ksa_seasonal in zip(rows, seasonal, strict=True):
+    for r, ksa_seasonal, ksa_leap in zip(rows, seasonal, is_leap, strict=True):
         is_shabbat = r["day_of_week"] == "Shabbat"
         classes = [c for c, on in (("shabbat", is_shabbat), ("week-end", is_shabbat),
                                    ("special", bool(r["special_events"]))) if on]
@@ -279,7 +281,8 @@ def generate_html(rows: list[dict], title: str, style: str = DEFAULT_STYLE) -> s
 
         if r["ksa"]:
             mark = '<span class="seasonal">*&#8202;</span>' if ksa_seasonal else ""
-            ksa = f'<td class="item first ksa">{mark}{escape(r["ksa"])}</td>' + _chk()
+            leap = " leap" if ksa_leap else ""
+            ksa = f'<td class="item first ksa{leap}">{mark}{escape(r["ksa"])}</td>' + _chk()
         else:
             ksa = '<td class="item first ksa na">—</td><td class="chk"></td>'
         out += [
@@ -297,7 +300,12 @@ def generate_html(rows: list[dict], title: str, style: str = DEFAULT_STYLE) -> s
             "</tr>",
         ]
 
-    note = "* Holiday reading in the Kitzur cycle" if any(seasonal) else ""
+    notes = []
+    if any(seasonal):
+        notes.append("* Holiday reading in the Kitzur cycle")
+    if any(is_leap):
+        notes.append("<i>Italic</i>: leap-year Kitzur track, review of Hilchot Brachot v'Tefillah")
+    note = " · ".join(notes)
     out += [
         "</tbody></table>",
         f'<footer><span>{note}</span><span>Sources: Hebcal.com (CC BY 4.0) · kitzuryomi.org'

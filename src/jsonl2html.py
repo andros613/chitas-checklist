@@ -288,7 +288,7 @@ def generate_html(rows: list[dict], title: str, style: str = "navy") -> str:
     out += [
         "</tbody></table>",
         f'<footer><span>{note}</span><span>Sources: Hebcal.com (CC BY 4.0) · kitzuryomi.org'
-        '<span class="sep">|</span>CC BY-SA 4.0 · Amichai Andy Rosenbaum</span></footer>',
+        '<span class="sep">|</span>CC BY-SA 4.0 · Amichai Rosenbaum</span></footer>',
         "</body></html>",
     ]
     return "\n".join(out)

@@ -389,6 +389,7 @@ def build_month_rows(spec: MonthSpec, raw_items: list[dict]) -> list[dict]:
             "he_day": day,
             "he_day_hebrew": local.hebrew_day(),
             "he_month": spec.display,
+            "he_year": spec.year,
             "he_date": f"{day} {spec.display}",
             "day_of_week": DAY_NAMES[d.weekday()],
             "parsha": parsha,

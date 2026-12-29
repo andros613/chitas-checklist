@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from chitas_data import build_month_rows, resolve_month
-from jsonl2html import generate_html
+from jsonl2html import generate_html, ksa_seasonal_flags
 from make_month import snapshot_range
 
 FIXTURE = Path(__file__).parent / "fixtures" / "hebcal_5787_tevet_adar1.json"
@@ -45,3 +45,17 @@ def test_snapshot_range_covers_whole_weeks_plus_one() -> None:
     start, end = snapshot_range(resolve_month(5787, "tevet"))  # 1 Tevet = Fri 2026-12-11
     assert start == date(2026, 12, 6)  # Sunday before
     assert end == date(2027, 1, 16)  # Shabbat after 29 Tevet (Fri Jan 8) + 7 days
+
+
+def test_ksa_seasonal_flags() -> None:
+    # Tevet 5787: 10 Tevet jumps to the laws of fasts, then the sequence resumes.
+    assert ksa_seasonal_flags(["37:10–38:8", "38:9–39:1", "121:1–5", "39:2–40:4"]) == [False, False, True, False]
+    # A run of inserts (Purim laws) stays flagged until the regular sequence resumes; None is never flagged.
+    assert ksa_seasonal_flags(["72:5–10", "140:1–141:3", "141:4–13", "72:11–19", None]) == [
+        False, True, True, False, False]
+
+
+def test_seasonal_footnote_only_when_needed(adar_rows: list[dict]) -> None:
+    assert "† Seasonal" in generate_html(adar_rows, "Adar I 5787")
+    plain = [{**r, "ksa": "1:1–2"} for r in adar_rows]
+    assert "† Seasonal" not in generate_html(plain, "Adar I 5787")

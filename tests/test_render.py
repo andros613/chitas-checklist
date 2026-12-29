@@ -47,14 +47,6 @@ def test_snapshot_range_covers_whole_weeks_plus_one() -> None:
     assert end == date(2027, 1, 16)  # Shabbat after 29 Tevet (Fri Jan 8) + 7 days
 
 
-def test_ksa_seasonal_flags() -> None:
-    # Tevet 5787: 10 Tevet jumps to the laws of fasts, then the sequence resumes.
-    assert ksa_seasonal_flags(["37:10–38:8", "38:9–39:1", "121:1–5", "39:2–40:4"]) == [False, False, True, False]
-    # A run of inserts (Purim laws) stays flagged until the regular sequence resumes; None is never flagged.
-    assert ksa_seasonal_flags(["72:5–10", "140:1–141:3", "141:4–13", "72:11–19", None]) == [
-        False, True, True, False, False]
-
-
 def test_seasonal_footnote_only_when_needed(adar_rows: list[dict]) -> None:
     assert "* Holiday" in generate_html(adar_rows, "Adar I 5787")
     plain = [{**r, "ksa": "1:1–2"} for r in adar_rows]
@@ -68,3 +60,9 @@ def test_every_style_renders_and_unknown_style_raises(adar_rows: list[dict]) -> 
         assert "Kitzur Shulchan Aruch" in generate_html(adar_rows, "Adar I 5787", style)
     with pytest.raises(ValueError, match="Unknown style"):
         generate_html(adar_rows, "Adar I 5787", "neon")
+
+
+def test_ksa_holiday_simanim_marked() -> None:
+    # Yom Tov / Pesach / fasts / Purim chapters (98-142) are marked; regular chapters are not.
+    assert ksa_seasonal_flags(["97:10–end", "98:1–7", "121:1–5", "142:6–end", "143:1–9", None]) == [
+        False, True, True, True, False, False]

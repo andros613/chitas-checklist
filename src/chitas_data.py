@@ -204,6 +204,9 @@ def format_ksa(title: str) -> str:
         return title
     if not _KSA_RE.fullmatch(title):
         raise ValueError(f"Unexpected Kitzur Shulchan Aruch reference {title!r}")
+    m = _KSA_RE.fullmatch(title)
+    if m.group(3) is None and m.group(4) != "E" and int(m.group(4)) < int(m.group(2)):
+        raise ValueError(f"Kitzur reference {title!r} runs backwards; add a KSA_CORRECTIONS entry")
     start, end = title.split("-")
     end = re.sub(r"(^|:)E$", r"\1end", end)
     return f"{start}–{end}"
@@ -234,6 +237,14 @@ def leap_ksa(slug: str, day: int) -> tuple[str | None, str] | None:
             return KSA_LEAP_TRACK_B[day + 6], "leap_review"
         return KSA_ADAR_23_29[day - 23], "regular"
     return None
+
+
+def omer_count_tonight(d: date) -> int | None:
+    """Sefirat HaOmer count said on the evening that ends date `d` (1 on the evening of 15 Nissan ... 49)."""
+    local = hdates.HebrewDate.from_pydate(d)
+    start = hdates.HebrewDate(local.year, 1, 15).to_pydate()  # Nissan = 1 in pyluach
+    n = (d - start).days + 1
+    return n if 1 <= n <= 49 else None
 
 
 def chanukah_label(title: str) -> str:
@@ -268,8 +279,28 @@ CHABAD_DATES: dict[tuple[int, int], str] = {
     (6, 18): "Chai Elul",
 }
 # Hebcal spelling -> spelling used on Chabad calendars.
-PARSHA_SPELLING = {"Shmini": "Shemini", "Achrei Mot": "Acharei Mot"}
-HOLIDAY_SPELLING = {"Ta'anit Esther": "Fast of Esther"}
+PARSHA_SPELLING = {
+    "Shmini": "Shemini", "Achrei Mot": "Acharei Mot", "Nasso": "Naso", "Beha'alotcha": "Behaalotecha",
+    "Sh'lach": "Shelach", "Vaetchanan": "Va'etchanan", "Ki Teitzei": "Ki Teitzei", "Ha'azinu": "Haazinu",
+}
+HOLIDAY_SPELLING = {"Ta'anit Esther": "Fast of Esther", "Ta'anit Bechorot": "Fast of the Firstborn"}
+_HEBCAL_TO_DISPLAY_MONTH = {"Sh'vat": "Shevat", "Iyyar": "Iyar", "Tamuz": "Tammuz", "Nisan": "Nissan"}
+_ROMAN = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6, "VII": 7, "VIII": 8}
+
+
+def festival_label(title: str) -> str:
+    """'Pesach III (CH''M)' -> 'Chol HaMoed Pesach'; 'Pesach VII' -> 'Pesach day 7'; others unchanged."""
+    m = re.fullmatch(r"(Pesach|Sukkot|Shavuot) ([IVX]+)( \(CH''M\))?", title)
+    if not m:
+        return title
+    if m.group(3):
+        return f"Chol HaMoed {m.group(1)}"
+    return f"{m.group(1)} day {_ROMAN[m.group(2)]}"
+
+
+# Known typos in the KSA Yomi calendar itself (kitzuryomi.org yearly PDF and Hebcal agree on the typo).
+# Keyed by (month slug, Hebrew day).
+KSA_CORRECTIONS = {("iyar", 2): "80:27-35"}  # source: "80 267-35"; 1 Iyar ends at 80:26
 _SKIP_HOLIDAYS = {"Chag HaBanot", "Rosh Hashana LaBehemot", "Leil Selichot"}
 
 
@@ -361,7 +392,7 @@ def build_month_rows(spec: MonthSpec, raw_items: list[dict]) -> list[dict]:
         if (("hebdate", sat)) not in by_cat:
             continue  # outside the snapshot; assign_parshiyot raises if it is actually needed
         p = by_cat.get(("parashat", sat), [])
-        name = p[0].title.removeprefix("Parashat ") if p else None
+        name = _clean(p[0].title).removeprefix("Parashat ") if p else None
         shabbat_parsha[sat] = "-".join(PARSHA_SPELLING.get(x, x) for x in name.split("-")) if name else None
     parshiyot = assign_parshiyot(list(spec.dates), shabbat_parsha)
 
@@ -395,6 +426,9 @@ def build_month_rows(spec: MonthSpec, raw_items: list[dict]) -> list[dict]:
             if raw is None:
                 skipped_ksa += 1
                 logger.info(f"No Kitzur Shulchan Aruch reading on 30 Adar I ({d}), as expected")
+        elif (fix := KSA_CORRECTIONS.get((spec.slug, day))) is not None:
+            logger.info(f"Correcting KSA {spec.display} {day}: {ksa_items[0].title if ksa_items else None!r} -> {fix!r}")
+            ksa = format_ksa(fix)
         elif ksa_items:
             ksa = format_ksa(ksa_items[0].title)
         else:
@@ -402,7 +436,10 @@ def build_month_rows(spec: MonthSpec, raw_items: list[dict]) -> list[dict]:
 
         events: list[str] = []
         for it in by_cat.get(("roshchodesh", d), []):
-            events.append("Rosh Chodesh" if day == 1 else _clean(it.title))
+            rc = _clean(it.title)
+            for heb, disp in _HEBCAL_TO_DISPLAY_MONTH.items():
+                rc = rc.replace(heb, disp)
+            events.append("Rosh Chodesh" if day == 1 else rc)
         for it in by_cat.get(("holiday", d), []):
             title = _clean(it.title_orig or it.title)
             if title in _SKIP_HOLIDAYS:
@@ -412,9 +449,11 @@ def build_month_rows(spec: MonthSpec, raw_items: list[dict]) -> list[dict]:
                 title = chanukah_label(title)
             elif it.subcat == "fast" and "Fast" not in title:
                 title = f"{title} (fast)"
-            events.append(title)
+            events.append(festival_label(title))
         if by_cat.get(("mevarchim", d)):
             events.append("Shabbat Mevarchim")
+        if omer := omer_count_tonight(d):
+            events.append(f"Omer tonight: {omer}")
         if chabad := CHABAD_DATES.get((spec.pyluach_month, day)):
             events.append(chabad)
 

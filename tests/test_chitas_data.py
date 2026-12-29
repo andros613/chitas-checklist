@@ -223,3 +223,27 @@ def test_build_adar_ii_5787() -> None:
     assert by_day[23]["ksa"] == "107:1–108:3" and by_day[23]["ksa_kind"] == "regular"
     assert by_day[29]["ksa"] == "111:14–112:4" and by_day[29]["tehillim"] == "140-150"
     assert "Purim" in by_day[14]["special_events"]
+
+
+def test_omer_count_tonight() -> None:
+    from chitas_data import omer_count_tonight
+
+    assert omer_count_tonight(date(2027, 4, 21)) is None  # 14 Nissan 5787
+    assert omer_count_tonight(date(2027, 4, 22)) == 1  # 15 Nissan: first count after the first Seder
+    assert omer_count_tonight(date(2027, 5, 25)) == 34  # 18 Iyar (Lag BaOmer): count 34 tonight
+    assert omer_count_tonight(date(2027, 6, 9)) == 49  # 4 Sivan
+    assert omer_count_tonight(date(2027, 6, 10)) is None  # 5 Sivan, Erev Shavuot
+
+
+def test_festival_label() -> None:
+    from chitas_data import festival_label
+
+    assert festival_label("Pesach III (CH''M)") == "Chol HaMoed Pesach"
+    assert festival_label("Pesach VIII") == "Pesach day 8"
+    assert festival_label("Shavuot II") == "Shavuot day 2"
+    assert festival_label("Purim") == "Purim"
+
+
+def test_format_ksa_rejects_backwards_range() -> None:
+    with pytest.raises(ValueError, match="runs backwards"):
+        format_ksa("80:267-35")

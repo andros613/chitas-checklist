@@ -23,9 +23,8 @@ TANYA_POS = {"beginning": "beg.", "middle": "mid.", "end": "end", "whole": ""}
 
 # Usable table-body height on A4 (297mm) after page margins, header, column header and footer.
 TABLE_BODY_MM = 234.0
-# A KSA reading whose first siman jumps more than this from the regular sequence is a seasonal insert
-# (laws of an upcoming fast or festival); it is marked with an asterisk.
-KSA_MAX_REGULAR_STEP = 4
+# Kitzur Shulchan Aruch simanim holding the laws of the holidays; readings from them get an asterisk.
+KSA_HOLIDAY_SIMANIM = (98, 142)
 
 CSS = """
 @page { size: A4; margin: 9mm 9mm 8mm 9mm; }
@@ -70,12 +69,15 @@ td.chk { text-align: center; padding: 0; border-right: .6pt solid #c3ccd7; }
 td.chk span { display: inline-block; width: 3.8mm; height: 3.8mm; border: 1pt solid #52606f;
               border-radius: .6mm; background: #fff; vertical-align: middle; }
 td.chumash .parsha { float: left; font-weight: 600; }
+td.chumash .parsha.long { font-size: 7.2pt; letter-spacing: -.15pt; padding-right: 1mm; }
+td.special .omer { color: #7b8794; font-weight: 400; white-space: nowrap; }
 td.chumash .aliyah { color: #46607f; font-weight: 600; }
 td.tanya .book { display: block; font-size: 6.2pt; text-transform: uppercase; letter-spacing: .3px;
                  color: #6b7f99; line-height: 1.05; }
 td.ksa { font-variant-numeric: tabular-nums; font-size: 8.2pt; }
 td.ksa .seasonal { color: #1b5e9a; }
 td.ksa.leap { font-style: italic; }
+td.ksa.long { font-size: 7.4pt; letter-spacing: -.1pt; }
 td.na { color: #9aa8b8; }
 col.c-heday { width: 4%; } col.c-heheb { width: 4.3%; } col.c-en { width: 6.8%; } col.c-day { width: 7%; }
 col.c-special { width: 16%; } col.c-chumash { width: 11.4%; } col.c-teh { width: 9.4%; }
@@ -189,30 +191,29 @@ def _range_text(rows: list[dict]) -> str:
     return f"{left} – {b.strftime('%B')} {b.day}, {b.year}"
 
 
-def _special_text(events: list[str], is_shabbat: bool) -> str:
-    """On Shabbat rows the Day column already says Shabbat: 'Shabbat Mevarchim' -> 'Mevarchim'."""
+def _is_omer(event: str) -> bool:
+    return event.startswith("Omer tonight:")
+
+
+def _special_html(events: list[str], is_shabbat: bool) -> str:
+    """Escaped Special cell. On Shabbat rows the Day column already says Shabbat ('Shabbat Mevarchim' ->
+    'Mevarchim'). The daily Omer count is shown muted, after the real special days."""
     if is_shabbat:
         events = [e.removeprefix("Shabbat ") for e in events]
     # Keep "Adar I" / "Adar II" together when the cell wraps.
-    return " · ".join(re.sub(r"Adar (I+)\b", "Adar\u00a0\\1", e) for e in events)
+    main = [escape(re.sub(r"Adar (I+)\b", "Adar\u00a0\\1", e)) for e in events if not _is_omer(e)]
+    omer = [f'<span class="omer">{escape(e)}</span>' for e in events if _is_omer(e)]
+    return " · ".join(main + omer)
 
 
 def ksa_seasonal_flags(readings: list[str | None]) -> list[bool]:
-    """Flag readings that jump away from the running sequence (fast/festival inserts)."""
-    flags, last_regular = [], None
+    """Flag readings from the Kitzur's holiday chapters (simanim 98-142: Yom Tov, Pesach, Omer, fasts,
+    Rosh Hashanah, Yom Kippur, Sukkot, Chanukah, Purim), which the KSA Yomi calendar learns out of sequence
+    before each holiday."""
+    flags = []
     for r in readings:
-        if r is None:
-            flags.append(False)
-            continue
-        simanim = [int(s) for s in re.findall(r"(\d+):", r)]
-        if not simanim:
-            flags.append(False)
-            continue
-        start, end = simanim[0], simanim[-1]
-        jump = last_regular is not None and not (-1 <= start - last_regular <= KSA_MAX_REGULAR_STEP)
-        flags.append(jump)
-        if not jump:
-            last_regular = end
+        m = re.match(r"(\d+):", r or "")
+        flags.append(bool(m) and KSA_HOLIDAY_SIMANIM[0] <= int(m.group(1)) <= KSA_HOLIDAY_SIMANIM[1])
     return flags
 
 
@@ -263,12 +264,15 @@ def generate_html(rows: list[dict], title: str, style: str = DEFAULT_STYLE) -> s
     for r, ksa_seasonal, ksa_leap in zip(rows, seasonal, is_leap, strict=True):
         is_shabbat = r["day_of_week"] == "Shabbat"
         classes = [c for c, on in (("shabbat", is_shabbat), ("week-end", is_shabbat),
-                                   ("special", bool(r["special_events"]))) if on]
+                                   ("special", any(not _is_omer(e) for e in r["special_events"])))
+                   if on]
         classes.append("wk-odd" if week % 2 else "wk-even")
         week += is_shabbat
         cls = f' class="{" ".join(classes)}"' if classes else ""
 
-        parsha = f'<span class="parsha">{escape(r["parsha"])}</span>' if r["parsha"] != prev_parsha else ""
+        long_name = " long" if len(r["parsha"]) > 10 else ""
+        parsha = (f'<span class="parsha{long_name}">{escape(r["parsha"])}</span>'
+                  if r["parsha"] != prev_parsha else "")
         prev_parsha = r["parsha"]
 
         t = r["tanya"]
@@ -281,7 +285,7 @@ def generate_html(rows: list[dict], title: str, style: str = DEFAULT_STYLE) -> s
 
         if r["ksa"]:
             mark = '<span class="seasonal">*&#8202;</span>' if ksa_seasonal else ""
-            leap = " leap" if ksa_leap else ""
+            leap = (" leap" if ksa_leap else "") + (" long" if len(r["ksa"]) + bool(ksa_seasonal) > 12 else "")
             ksa = f'<td class="item first ksa{leap}">{mark}{escape(r["ksa"])}</td>' + _chk()
         else:
             ksa = '<td class="item first ksa na">—</td><td class="chk"></td>'
@@ -291,7 +295,7 @@ def generate_html(rows: list[dict], title: str, style: str = DEFAULT_STYLE) -> s
             f'<td class="heheb" dir="rtl">{escape(r["he_day_hebrew"])}</td>',
             f'<td class="en">{_fmt_date(r["en_date"])}</td>',
             f'<td class="day">{DAY_ABBREV[r["day_of_week"]]}</td>',
-            f'<td class="special">{escape(_special_text(r["special_events"], is_shabbat))}</td>',
+            f'<td class="special">{_special_html(r["special_events"], is_shabbat)}</td>',
             f'<td class="item first chumash">{parsha}<span class="aliyah">{r["aliyah"]}</span></td>', _chk(),
             f'<td class="item first teh">{escape(r["tehillim"].replace("-", "–"))}</td>', _chk(),
             f'<td class="item first tanya">{book}{escape(tanya_txt)}</td>', _chk(),
